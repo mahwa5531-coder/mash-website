@@ -85,8 +85,10 @@ In no event shall Mash, its founder, proprietor, officers, or affiliates be liab
           name="description"
           content="Official Terms of Use and Commercial Practice Licensing for Mash desktop AI workbench."
         />
+        <link rel="canonical" href={`${SITE_CONFIG.url}/terms/`} />
         <meta property="og:title" content="Terms of Use — Mash" />
         <meta property="og:description" content="Official Terms of Use for Mash desktop AI workbench." />
+        <meta property="og:url" content={`${SITE_CONFIG.url}/terms/`} />
       </Head>
 
       <main className="pt-28 pb-20 md:pt-36 md:pb-28 bg-[#FAF9F6]">

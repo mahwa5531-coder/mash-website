@@ -36,13 +36,13 @@ export const SITE_CONFIG: SiteConfig = {
   tagline: "The desktop AI workbench for spreadsheets & financial data.",
   subhead: "Cross-reference ledgers, detect calculation discrepancies, and inspect complex Excel workbooks side-by-side. Raw workbooks stay on your computer without cloud file storage.",
   version: "0.1.0",
-  releaseDate: "November 20, 2026",
+  releaseDate: "November 29, 2026",
   installer: {
     fileName: "Mash-Setup-0.1.0.exe",
     downloadPath: "https://github.com/mahwa5531-coder/mash-website/releases/download/v0.1.0/Mash-Setup-0.1.0.exe",
-    sizeBytes: 235444478,
-    sizeDisplay: "224.54 MB",
-    sha256: "0DBD70F0507DE0614E58B0EA50276D7EE960A15FA27DB2AF0119A369D6BF6EB8",
+    sizeBytes: 235872290,
+    sizeDisplay: "224.95 MB",
+    sha256: "C233E8E7F3965FC8EC6347CBA07561D27C2B82C9FB92A62ADE66EAE97CF1C35C",
     platform: "Windows 10 / 11 (64-bit)"
   },
   links: {

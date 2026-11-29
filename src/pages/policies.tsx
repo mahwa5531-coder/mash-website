@@ -60,8 +60,10 @@ Purchases are made for software access and computational capability, not for gua
           name="description"
           content="Official Cancellation & Refund Policy for Mash desktop software and Pro licenses."
         />
+        <link rel="canonical" href={`${SITE_CONFIG.url}/policies/`} />
         <meta property="og:title" content="Cancellation & Refund Policy — Mash" />
         <meta property="og:description" content="Official Cancellation & Refund Policy for Mash software." />
+        <meta property="og:url" content={`${SITE_CONFIG.url}/policies/`} />
       </Head>
 
       <main className="pt-28 pb-20 md:pt-36 md:pb-28 bg-[#FAF9F6]">

@@ -146,8 +146,10 @@ We will acknowledge receipt of any privacy grievance within 24 hours and resolve
           name="description"
           content="Official Privacy Policy and Data Isolation Covenant for Mash desktop AI workbench."
         />
+        <link rel="canonical" href={`${SITE_CONFIG.url}/privacy/`} />
         <meta property="og:title" content="Privacy Policy — Mash" />
         <meta property="og:description" content="Official Privacy Policy for Mash desktop AI workbench." />
+        <meta property="og:url" content={`${SITE_CONFIG.url}/privacy/`} />
       </Head>
 
       <main className="pt-28 pb-20 md:pt-36 md:pb-28 bg-[#FAF9F6]">
