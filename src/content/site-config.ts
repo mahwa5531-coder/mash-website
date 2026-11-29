@@ -40,9 +40,9 @@ export const SITE_CONFIG: SiteConfig = {
   installer: {
     fileName: "Mash-Setup-0.1.0.exe",
     downloadPath: "https://github.com/mahwa5531-coder/mash-website/releases/download/v0.1.0/Mash-Setup-0.1.0.exe",
-    sizeBytes: 235872290,
+    sizeBytes: 235875822,
     sizeDisplay: "224.95 MB",
-    sha256: "C233E8E7F3965FC8EC6347CBA07561D27C2B82C9FB92A62ADE66EAE97CF1C35C",
+    sha256: "800E0DC3E741FBBCACF12F05023EB8676DD0E041075F064A1B17B5CB9E87CAF8",
     platform: "Windows 10 / 11 (64-bit)"
   },
   links: {
