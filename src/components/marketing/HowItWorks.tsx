@@ -7,16 +7,16 @@ export function HowItWorks() {
     {
       number: "01",
       icon: <FileSpreadsheet className="h-5 w-5 text-slate-800" />,
-      title: "Connect Local Workbooks",
+      title: "Connect Any Financial File",
       description:
-        "Select client .xlsx, .xls, or .csv files directly from your computer. The agent inspects sheets, column headers, and transaction tables in seconds with zero cloud file storage.",
+        "Open client Excel workbooks, bank statement PDFs, CSV transaction dumps, or ERP ledger extracts directly from your PC with zero cloud file storage.",
     },
     {
       number: "02",
       icon: <Cpu className="h-5 w-5 text-slate-800" />,
-      title: "Autonomous Multi-Step Audit",
+      title: "Cross-File Autonomous Audit",
       description:
-        "Assign an audit objective—such as spotting trial balance discrepancies, matching purchase registers against bank feeds, or checking Benford's Law anomalies. The agent tests 100% of transactions.",
+        "The agent reconciles across formats—cross-referencing bank statement PDFs against cash ledgers, matching purchase registers against tax portal data, or testing 100% of journal vouchers.",
     },
     {
       number: "03",

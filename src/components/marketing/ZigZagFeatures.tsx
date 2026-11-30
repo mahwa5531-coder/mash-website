@@ -33,15 +33,15 @@ const ZIGZAG_ITEMS: ZigZagItem[] = [
   {
     id: "dual-pane",
     badge: "DESKTOP WORKBENCH",
-    title: "Your spreadsheet on the right. Your autonomous agent on the left.",
-    subtitle: "Review flagged voucher lines and audit findings without leaving your sheet.",
+    title: "Your financial data on the right. Your autonomous agent on the left.",
+    subtitle: "Review flagged voucher lines, bank PDF feeds, and audit findings directly beside your sheet.",
     description:
-      "Mash docks an autonomous audit agent directly beside your active Excel spreadsheet. Prompt the agent to verify journal vouchers, calculate quarterly variance percentages, or investigate suspicious accounts while watching your workbook update live on your screen.",
+      "Mash docks an autonomous audit agent directly beside your active Excel spreadsheet, bank statement PDF, or ERP dump. Prompt the agent to verify journal vouchers, cross-reference bank entries against ledgers, or investigate suspicious accounts while watching your workbook update live on your screen.",
     proofPoints: [
       {
         icon: <Layers className="h-4 w-4 text-slate-800" />,
         label: "Side-by-Side Audit Canvas",
-        detail: "Keep general ledgers open alongside the agent without juggling multiple Excel windows.",
+        detail: "Keep general ledgers and bank statements open alongside the agent without juggling multiple windows.",
       },
       {
         icon: <CheckCircle2 className="h-4 w-4 text-emerald-600" />,
@@ -50,8 +50,8 @@ const ZIGZAG_ITEMS: ZigZagItem[] = [
       },
       {
         icon: <Search className="h-4 w-4 text-slate-800" />,
-        label: "Cross-Workbook Intelligence",
-        detail: "Cross-reference account codes, tax rates, and voucher dates automatically across multi-tab files.",
+        label: "Cross-Format Reconciliation",
+        detail: "Cross-reference bank statement PDFs, tax portal JSONs, and multi-tab ledgers automatically.",
       },
     ],
     screenshot: "/screenshots/mash_real_llm_hero_dual_pane_top_light.png",
@@ -64,9 +64,9 @@ const ZIGZAG_ITEMS: ZigZagItem[] = [
     id: "full-scope-audit",
     badge: "100% RECONCILIATION",
     title: "Audit 100% of transactions. Stop guessing with 5% sampling.",
-    subtitle: "Scan every journal voucher across multi-tab workbooks in seconds.",
+    subtitle: "Scan every journal voucher across multi-tab workbooks, bank feeds, and ERP dumps in seconds.",
     description:
-      "Manual 5% sampling leaves material errors and fraud risks undetected. Mash scans every single voucher line across multiple ledger tabs, performing automated debit/credit balancing, bank feed matching, and Benford's Law anomaly checks in seconds.",
+      "Manual 5% sampling leaves material errors and fraud risks undetected. Mash scans every transaction across multiple ledger tabs, bank feeds, and CSV dumps—checking debit/credit balancing, invoice matching, and Benford's Law anomaly checks in seconds.",
     proofPoints: [
       {
         icon: <Scale className="h-4 w-4 text-slate-800" />,

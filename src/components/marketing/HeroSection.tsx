@@ -72,12 +72,12 @@ export function HeroSection() {
           {/* Main Headline */}
           <h1 className="max-w-4xl text-4xl sm:text-5xl md:text-6xl lg:text-[62px] font-bold tracking-tight text-slate-900 leading-[1.08] mb-6 font-sans">
             The autonomous AI agent for <br className="hidden sm:inline" />
-            spreadsheets &amp; financial audits.
+            spreadsheets, bank PDFs &amp; financial ledgers.
           </h1>
 
           {/* Subhead */}
           <p className="max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed mb-8 font-sans">
-            An autonomous financial auditor that works directly with your Excel files. Scan 100% of transactions, reconcile multi-tab ledgers, and export verified working papers. Your client files never leave your computer.
+            An autonomous financial auditor that works directly with your Excel workbooks, bank statement PDFs, and ERP transaction dumps. Scan 100% of transactions, reconcile multi-tab ledgers, and export verified working papers—with zero cloud file storage.
           </p>
 
           {/* Action CTAs Stack */}

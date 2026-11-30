@@ -33,8 +33,8 @@ export const SITE_CONFIG: SiteConfig = {
   // ponytail: single source of truth — override via NEXT_PUBLIC_SITE_URL / NEXT_PUBLIC_API_URL or update here when domain is purchased
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://mash.ai").replace(/\/+$/, ""),
   apiUrl: (process.env.NEXT_PUBLIC_API_URL || "https://api.mash.ai").replace(/\/+$/, ""),
-  tagline: "The autonomous AI agent for spreadsheets & financial audits.",
-  subhead: "An autonomous financial auditor that works directly with your Excel files. Scan 100% of transactions, reconcile multi-tab ledgers, and export verified working papers. Raw workbooks stay on your computer without cloud file storage.",
+  tagline: "The autonomous AI agent for spreadsheets, bank PDFs & financial ledgers.",
+  subhead: "Cross-reference Excel workbooks, reconcile bank statement PDFs, and audit ERP transaction dumps side-by-side. Your client files never leave your computer without cloud file storage.",
   version: "0.1.0",
   releaseDate: "November 29, 2026",
   installer: {
