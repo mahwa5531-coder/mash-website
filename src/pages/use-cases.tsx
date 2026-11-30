@@ -23,97 +23,97 @@ export default function UseCasesPage() {
   const cases = [
     {
       id: "statutory-audit",
-      badge: "AUDIT & ASSURANCE",
-      title: "Statutory & Forensic Financial Auditing",
-      subtitle: "Reconcile thousands of journal vouchers in minutes instead of days.",
+      badge: "STATUTORY AUDIT & ASSURANCE",
+      title: "Statutory Vouching & CARO 2020 Scrutiny",
+      subtitle: "Scan 100% of journal vouchers across general ledgers, trial balances, and inventory cut-offs.",
       problem:
-        "Auditing enterprise ledgers often means manually cross-referencing 50,000+ rows across multiple Excel workbooks, hunting for missing tax invoices, duplicate transactions, and rounding errors.",
+        "Auditing enterprise financial statements under Companies Act / CARO 2020 or US GAAP requires substantive testing across tens of thousands of vouchers. Statistical 5% sampling leaves material misstatements, unrecorded liabilities, and inventory cut-off discrepancies undetected.",
       solution:
-        "Drop your general ledger and trial balance into Mash. Prompt the assistant to scan voucher lines, flag VAT rate discrepancies, and verify balance sheet reconciliations side-by-side on your screen.",
+        "Mash ingests multi-tab ledgers, trial balances, and fixed asset registers locally. The autonomous agent executes 100% voucher substantive testing, verifies debit/credit integrity, validates CARO 2020 clause disclosures, and flags year-end cut-off anomalies side-by-side on your screen.",
       screenshot: "/screenshots/mash_real_llm_hero_dual_pane_top_light.png",
-      alt: "Mash dual pane forensic audit view",
-      activeFile: "Audit_Deliverables / statutory_audit_fy26.xlsx",
+      alt: "Mash dual-pane statutory audit workbench verifying journal vouchers",
+      activeFile: "Audit_Workpapers / statutory_vouching_fy26.xlsx",
       metrics: [
-        "Instant discrepancy highlighting",
-        "Automated VAT/Tax variance detection",
-        "Zero cloud storage of raw workbooks",
+        "100% substantive voucher coverage (zero sample-guessing)",
+        "CARO 2020 & Schedule III disclosure checks",
+        "Automated year-end revenue & inventory cut-off testing",
       ],
       promptExample:
-        '"Audit the FY26 statutory vouchers in the workspace, verify zero material variance against bank feeds, and reconcile ledger accounts into mash_full_feature_audit.xlsx."',
+        '"Perform substantive vouching across the FY26 General Ledger, verify zero debit/credit variance against the Trial Balance, and flag any inventory or revenue cut-off entries posted within 7 days of year-end into statutory_audit_fy26.xlsx."',
     },
     {
-      id: "fpa-variance",
-      badge: "CORPORATE FP&A",
-      title: "Budget Variance & Financial Forecasting",
-      subtitle: "Consolidate quarterly actuals against budget with automated variance flags.",
+      id: "tax-audit-compliance",
+      badge: "TAX AUDIT & REGULATORY COMPLIANCE",
+      title: "Form 3CD Clause Testing & GSTR-2B ITC Reconciliation",
+      subtitle: "Automate Section 43B(h) MSME compliance, 26AS/AIS matching, and tax audit reporting.",
       problem:
-        "Stitching together quarterly department budgets and comparing actuals against forecasts requires complex spreadsheet macros that break easily and obscure underlying variance drivers.",
+        "Tax audits demand meticulous clause-by-clause documentation under Form 3CD—including Section 43B(h) micro & small enterprise 45-day payment rules, TDS defaults (Section 40(a)(ia)), and cross-reconciling GSTR-2B purchase registers against accounting books to prevent inadmissible input tax credit (ITC).",
       solution:
-        "Mash evaluates multi-tab Excel workbooks, dynamically recalculates SUM and AVERAGE formulas across cost centers, and highlights cost overruns and ledger variances with cell-level precision.",
+        "Mash parses purchase registers, vendor MSME certificates, bank payment debits, and GSTR-2B data files side-by-side. The agent flags overdue MSME payables subject to interest disallowance, matches invoice-level GST ITC, and produces structured clause schedules for tax audit reports.",
       screenshot: "/screenshots/excel_pw_light_maximized_sheet1.png",
-      alt: "Maximized Excel sheet showing quarterly variance and monthly trend tabs",
-      activeFile: "Workbooks / Executive_Dashboard_FY25.xlsx",
+      alt: "Maximized spreadsheet showing Form 3CD tax audit schedule and ITC reconciliation",
+      activeFile: "Tax_Audit / form_3cd_clause_testing.xlsx",
       metrics: [
-        "Automated variance & overrun tagging (>5%)",
-        "Multi-tab Executive vs Trend navigation",
-        "Live recalculation on formula updates",
+        "Section 43B(h) MSME 45-day payment tracking & disallowance computation",
+        "GSTR-2B vs. Books 100% invoice-level ITC matching",
+        "Clause 34 TDS deduction & deposit reconciliation",
       ],
       promptExample:
-        '"Compare Q1-Q3 actual expenditures against FY25 department budgets, highlight variances exceeding 5%, and generate a consolidated quarterly summary sheet."',
+        '"Reconcile the FY26 Purchase Register against GSTR-2B data, flag mismatched GSTINs and ineligible ITC, and test Section 43B(h) vendor aging for MSME payments exceeding 45 days."',
     },
     {
-      id: "tax-reconciliation",
-      badge: "TAX & COMPLIANCE",
-      title: "Vendor Invoice & Tax Reconciliation",
-      subtitle: "Cross-reference accounts payable against bank records securely.",
+      id: "forensic-anomaly-detection",
+      badge: "FORENSIC AUDIT & INVESTIGATION",
+      title: "Benford's Law Digit Analysis & Anomaly Detection",
+      subtitle: "Detect round-tripping, threshold evasion, ghost vendors, and duplicate billing.",
       problem:
-        "Checking supplier invoice listings against accounts payable ledgers is tedious and carries severe compliance penalties if confidential taxpayer identification numbers leak into public clouds.",
+        "Forensic audits, internal investigations, and NPA reviews require detecting deliberate evasion techniques—such as splitting invoices just below partner approval thresholds (e.g., ₹49,999 or $10,000), round-tripping transactions between related parties, or fake invoice runs.",
       solution:
-        "Mash parses workbooks locally on your Windows PC. It reconciles invoice numbers, purchase order records, and tax withholdings without uploading your spreadsheets to cloud storage.",
+        "Mash runs first- and second-digit Benford's Law distribution analysis across the entire ledger population. It flags clustered payments just beneath statutory or internal approval thresholds, highlights identical amounts paid to multiple vendor accounts, and isolates anomalous weekend or off-hour postings.",
       screenshot: "/screenshots/mash_single_pane_chat_thought_expanded_light.png",
-      alt: "Audit verification trail with calculation checks",
-      activeFile: "Tax_Compliance / ap_reconciliation.log",
+      alt: "Forensic deduction checkpoints showing Benford's law anomaly detection",
+      activeFile: "Forensic_Audit / benfords_law_threshold_evasion.log",
       metrics: [
-        "Local-first workbook isolation",
-        "Exact reasoning deduction checkpoints",
-        "Full audit trail for regulatory reviews",
+        "First-digit & second-digit Benford's Law distribution checks",
+        "Split billing detection below authorization limits",
+        "Duplicate invoice & ghost vendor pattern identification",
       ],
       promptExample:
-        '"Reconcile AP invoice list with bank settlement vouchers, flag missing tax IDs, and output a clean discrepancy log with line numbers."',
+        '"Run Benford\'s Law distribution analysis on the AP disbursement register, flag all payments clustered between ₹48,000 and ₹49,999 for threshold evasion, and isolate any duplicate vendor invoices."',
     },
     {
-      id: "executive-reporting",
-      badge: "EXECUTIVE REPORTING",
-      title: "Executive Data Discovery & Board Deliverables",
-      subtitle: "Ask questions in plain English; receive verified board-ready summaries.",
+      id: "sa230-working-papers",
+      badge: "AUDIT WORKING PAPERS (SA 230)",
+      title: "Partner-Ready Deliverables & Formula-Intact Workpapers",
+      subtitle: "Complete documentation trail with native Excel formulas (=SUM, =XLOOKUP) and audit memos.",
       problem:
-        "CFOs and managing partners often need urgent financial answers before meetings without waiting hours for an analyst to build new summary pivot tables.",
+        "Under Standard on Auditing (SA) 230 and PCAOB documentation rules, auditors must preserve the record of procedures performed, evidence obtained, and conclusions reached. Static AI outputs or copied numbers cannot be verified by signing audit partners or peer reviewers.",
       solution:
-        "Type your inquiry into the focused chat interface. Mash reads the underlying workbooks, summarizes the exact findings, and generates clean, verified .xlsx deliverable files with direct download buttons.",
+        "Mash compiles transparent audit documentation. Every finding is accompanied by a step-by-step reasoning trail citing exact voucher numbers and workbook coordinates. Final deliverable workpapers export as native .xlsx files containing live, dynamic Excel formulas (=SUM, =AVERAGE, =XLOOKUP) for immediate client presentation.",
       screenshot: "/screenshots/mash_single_pane_chat_light.png",
-      alt: "Single-pane focused chat view with deliverable card",
-      activeFile: "Executive_Memos / Q3_board_summary.md",
+      alt: "Agent chat showing SA 230 audit deliverable card with verified Excel export",
+      activeFile: "Audit_Workpapers / partner_review_working_papers.xlsx",
       metrics: [
-        "Plain-English workbook querying",
-        "One-click verified Excel download cards",
-        "Clean markdown tables for executive memos",
+        "SA 230 / PCAOB compliant audit documentation trail",
+        "Native .xlsx workpaper exports with live dynamic formulas",
+        "Partner-ready executive audit memorandums in markdown",
       ],
       promptExample:
-        '"Summarize Q3 gross margins by territory, identify top 3 cost surges, and generate a downloadable executive audit summary table."',
+        '"Compile the final Statutory Audit Working Paper file for partner review, write an executive audit memo summarizing key findings, and export a clean .xlsx workbook with dynamic =SUM and =XLOOKUP formulas."',
     },
   ];
 
   return (
     <>
       <Head>
-        <title>Use Cases — {SITE_CONFIG.name} for Business &amp; Finance</title>
+        <title>Use Cases — {SITE_CONFIG.name} for CAs, CPAs &amp; Auditors</title>
         <meta
           name="description"
-          content="Explore real-world use cases for Mash: Statutory forensic audits, corporate FP&A variance analysis, tax reconciliation, and executive board reporting."
+          content="Explore real-world assurance workflows for Mash: Statutory CARO 2020 audits, Form 3CD tax clause testing, Benford's Law forensic checks, and SA 230 working papers."
         />
         <link rel="canonical" href={`${SITE_CONFIG.url}/use-cases/`} />
-        <meta property="og:title" content="Mash Use Cases — Auditing, FP&A, and Tax Reconciliation" />
-        <meta property="og:description" content="Explore real-world use cases for Mash on Windows with local-first workbook isolation." />
+        <meta property="og:title" content="Mash Use Cases — Statutory, Tax, Forensic &amp; SA 230 Working Papers" />
+        <meta property="og:description" content="Explore real-world audit workflows for Mash on Windows with local-first file isolation." />
         <meta property="og:url" content={`${SITE_CONFIG.url}/use-cases/`} />
       </Head>
 
@@ -121,15 +121,15 @@ export default function UseCasesPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           {/* Header */}
           <div className="text-center max-w-2xl mx-auto mb-20">
-            <Badge variant="secondary" className="mb-3 text-[11px] font-mono uppercase tracking-wider">
-              REAL-WORLD APPLICATIONS
+            <Badge variant="secondary" className="mb-3 text-[11px] font-mono uppercase tracking-wider font-semibold">
+              ASSURANCE &amp; AUDIT WORKFLOWS
             </Badge>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 mb-4 font-sans">
               Engineered for high-stakes <br className="hidden sm:inline" />
-              spreadsheet workflows.
+              audit &amp; assurance practice.
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-sans">
-              See how corporate finance executives, CPAs, statutory auditors, and analysts use Mash to eliminate hours of manual spreadsheet cross-referencing.
+              See how Chartered Accountants, CPAs, statutory auditors, and tax practitioners use Mash to automate substantive vouching, regulatory compliance, and partner-ready deliverables.
             </p>
           </div>
 
@@ -223,10 +223,10 @@ export default function UseCasesPage() {
           {/* Bottom CTA Card */}
           <div className="mt-24 rounded-2xl border border-slate-200/90 bg-white p-8 md:p-12 shadow-md text-center max-w-3xl mx-auto">
             <h2 className="text-2xl font-bold text-slate-900 mb-3 font-sans">
-              Bring automated audit intelligence to your spreadsheets.
+              Bring autonomous audit intelligence to your practice.
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto mb-6 leading-relaxed font-sans">
-              Install the desktop AI workbench on Windows with local-first workbook isolation.
+              Install the desktop AI agent on Windows with 100% local-first file isolation.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <a href={SITE_CONFIG.installer.downloadPath} download>

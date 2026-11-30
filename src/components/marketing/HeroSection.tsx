@@ -13,17 +13,17 @@ export function HeroSection() {
       id: "statutory",
       label: "Statutory Audit",
       icon: <Layers className="h-3.5 w-3.5" />,
-      file: "Audit_Deliverables / mash_full_feature_audit.xlsx",
+      file: "Audit_Deliverables / statutory_audit_fy26.xlsx",
       src: "/screenshots/mash_real_llm_hero_dual_pane_top_light.png",
       alt: "Mash Dual-Pane Split: AI Chat beside Excel sheet verifying statutory audit table",
     },
     {
-      id: "reconciliation",
-      label: "Ledger Reconciliation",
+      id: "tax-audit",
+      label: "Tax & 3CD Audit",
       icon: <FileSpreadsheet className="h-3.5 w-3.5" />,
-      file: "Workbooks / Executive_Dashboard_FY25.xlsx",
+      file: "Tax_Audit / form_3cd_clause_testing.xlsx",
       src: "/screenshots/excel_pw_light_maximized_sheet1.png",
-      alt: "Maximized Excel workbook showing trial balance and quarterly variance reconciliation",
+      alt: "Maximized Excel workbook showing Form 3CD schedule and tax reconciliation",
     },
     {
       id: "trace",
@@ -35,7 +35,7 @@ export function HeroSection() {
     },
     {
       id: "deliverable",
-      label: "Verified Workpaper",
+      label: "SA 230 Workpaper",
       icon: <FileCheck className="h-3.5 w-3.5" />,
       file: "Audit_Deliverables / statutory_audit_fy26.xlsx",
       src: "/screenshots/mash_single_pane_chat_light.png",
@@ -72,12 +72,12 @@ export function HeroSection() {
           {/* Main Headline */}
           <h1 className="max-w-4xl text-4xl sm:text-5xl md:text-6xl lg:text-[62px] font-bold tracking-tight text-slate-900 leading-[1.08] mb-6 font-sans">
             The autonomous AI agent for <br className="hidden sm:inline" />
-            spreadsheets, bank PDFs &amp; financial ledgers.
+            Chartered Accountants, CPAs &amp; Auditors.
           </h1>
 
           {/* Subhead */}
           <p className="max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed mb-8 font-sans">
-            An autonomous financial auditor that works directly with your Excel workbooks, bank statement PDFs, and ERP transaction dumps. Scan 100% of transactions, reconcile multi-tab ledgers, and export verified working papers—with zero cloud file storage.
+            Execute statutory audits, Form 3CD tax checks, GSTR-2B reconciliations, and forensic testing across Excel workbooks, bank statement PDFs, and ERP transaction dumps. Scan 100% of transactions with zero cloud file storage.
           </p>
 
           {/* Action CTAs Stack */}

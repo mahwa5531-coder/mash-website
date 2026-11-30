@@ -14,16 +14,16 @@ export function HowItWorks() {
     {
       number: "02",
       icon: <Cpu className="h-5 w-5 text-slate-800" />,
-      title: "Cross-File Autonomous Audit",
+      title: "Autonomous Audit & Assurance",
       description:
-        "The agent reconciles across formats—cross-referencing bank statement PDFs against cash ledgers, matching purchase registers against tax portal data, or testing 100% of journal vouchers.",
+        "The agent executes comprehensive audit routines—testing 100% of journal vouchers, cross-referencing bank statement PDFs against ledgers, and automating Form 3CD tax clause testing.",
     },
     {
       number: "03",
       icon: <FileCheck className="h-5 w-5 text-slate-800" />,
-      title: "Verified Working Papers",
+      title: "SA 230 Compliant Working Papers",
       description:
-        "Review highlighted variance rows on the spreadsheet canvas. The agent writes executive audit memorandums and exports native Excel workpapers with live, working formulas intact.",
+        "Review highlighted variance rows on the spreadsheet canvas. The agent drafts partner review memos and exports native Excel workpapers with live, working formulas intact.",
     },
   ];
 
@@ -35,10 +35,10 @@ export function HowItWorks() {
             AUTONOMOUS AGENT WORKFLOW
           </Badge>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-2 mb-3 font-sans">
-            How the Mash agent audits your spreadsheets.
+            How the Mash agent automates your audit practice.
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed font-sans">
-            From local workbook ingestion to verified deliverables, the agent executes full-scope audit routines autonomously.
+            From local financial file ingestion to verified deliverables, the agent executes full-scope audit routines autonomously.
           </p>
         </div>
 

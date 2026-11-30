@@ -13,11 +13,11 @@ export default function DownloadPage() {
         <title>{`Download ${SITE_CONFIG.name} for Windows`}</title>
         <meta
           name="description"
-          content="Download Mash for Windows. Official desktop application for financial ledgers and spreadsheets."
+          content="Download Mash for Windows. The autonomous desktop AI agent for Chartered Accountants, CPAs, and auditors."
         />
         <link rel="canonical" href={`${SITE_CONFIG.url}/download/`} />
         <meta property="og:title" content="Download Mash for Windows" />
-        <meta property="og:description" content="Official Windows installer for Mash. Local-first workbook isolation with zero cloud file storage." />
+        <meta property="og:description" content="Official Windows installer for Mash. Local-first file isolation with zero cloud file storage." />
         <meta property="og:url" content={`${SITE_CONFIG.url}/download/`} />
       </Head>
 
@@ -28,7 +28,7 @@ export default function DownloadPage() {
               Download Mash for Windows
             </h1>
             <p className="text-base text-slate-600 leading-relaxed font-sans">
-              The desktop AI workbench for spreadsheets, financial data reconciliation, and statutory audits.
+              The autonomous desktop AI agent for Chartered Accountants, CPAs, and auditors.
             </p>
           </div>
 
@@ -40,7 +40,7 @@ export default function DownloadPage() {
               </h2>
 
               <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed font-sans">
-                Install the standalone desktop application to audit financial ledgers locally without uploading workbooks to cloud storage.
+                Install the standalone desktop application to audit financial ledgers, tax compliance schedules, and bank statement PDFs locally without uploading files to cloud storage.
               </p>
 
               <div className="pt-2">
@@ -87,7 +87,7 @@ export default function DownloadPage() {
               </div>
               <h3 className="text-sm font-semibold text-slate-900 font-sans">Start Auditing</h3>
               <p className="text-xs text-slate-500 leading-relaxed font-sans">
-                Open any Excel or CSV workbook and audit your data locally.
+                Open any Excel workbook, bank statement PDF, or ERP dump and audit locally.
               </p>
             </div>
           </div>
