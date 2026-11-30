@@ -196,11 +196,11 @@ export default function PricingPage() {
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span className="font-semibold text-slate-900">High-volume daily practice capacity (2M 5-hr / 10M weekly token windows)</span>
+                    <span className="font-semibold text-slate-900">Unlimited audit sessions for active professional practice</span>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Priority frontier financial reasoning models for deep multi-step forensics</span>
+                    <span>Access to frontier financial reasoning models</span>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -208,7 +208,7 @@ export default function PricingPage() {
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Multi-sheet cross-workbook batch reconciliation across massive ledgers</span>
+                    <span>Multi-sheet cross-workbook batch reconciliations across massive ledgers</span>
                   </div>
                   <div className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />

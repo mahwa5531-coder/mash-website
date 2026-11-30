@@ -5,14 +5,11 @@ import { useRouter } from "next/router";
 import {
   Check,
   ArrowLeft,
-  ShieldCheck,
-  Zap,
   Lock,
   AlertCircle,
+  ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { SITE_CONFIG } from "@/content/site-config";
 import {
   ApiError,
@@ -94,6 +91,29 @@ function loadRazorpayCheckoutScript(): Promise<boolean> {
     script.onerror = () => resolve(false);
     document.body.appendChild(script);
   });
+}
+
+function GoogleIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className || "h-4 w-4"} viewBox="0 0 24 24">
+      <path
+        fill="#4285F4"
+        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+      />
+    </svg>
+  );
 }
 
 export default function CheckoutPage() {
@@ -193,7 +213,7 @@ export default function CheckoutPage() {
           amount: checkout.order.amount_paise,
           currency: checkout.order.currency || "INR",
           name: SITE_CONFIG.name,
-          description: "Mash Pro — 30-Day Commercial Pass",
+          description: "Mash Pro — Monthly Practice License",
           prefill: {
             email: activeSession.email,
             name: activeSession.display_name || undefined,
@@ -252,7 +272,6 @@ export default function CheckoutPage() {
       }
 
       if (checkout.provider === "mock") {
-        // Poll mock auto-capture up to ~6s so staging flows still settle cleanly
         for (let i = 0; i < 6; i++) {
           const statusRes = await apiJson<{ order: CheckoutOrderView }>(
             `/v1/payments/orders/${encodeURIComponent(checkout.order.order_id)}`,
@@ -313,20 +332,20 @@ export default function CheckoutPage() {
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 
-      <div className="min-h-screen bg-[#FAF9F6] text-slate-900 font-sans selection:bg-slate-200">
-        <main className="max-w-xl mx-auto px-4 sm:px-6 pt-28 pb-20 md:pt-36 md:pb-28">
+      <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-slate-200">
+        <main className="max-w-lg mx-auto px-4 sm:px-6 pt-24 pb-20 md:pt-32 md:pb-24">
           {/* Back Navigation */}
           <div className="mb-6 flex items-center justify-between">
             <Link
               href="/pricing"
-              className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Back to Plans</span>
             </Link>
-            <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500">
-              <Lock className="h-3.5 w-3.5 text-emerald-600" />
-              <span>256-Bit SSL Encrypted Checkout</span>
+            <div className="flex items-center gap-1.5 text-xs text-slate-400">
+              <Lock className="h-3.5 w-3.5 text-slate-500" />
+              <span>Encrypted Checkout</span>
             </div>
           </div>
 
@@ -348,71 +367,72 @@ export default function CheckoutPage() {
             </div>
           )}
 
-          {/* Single Focused Order Review Card */}
-          <Card className="rounded-2xl border-2 border-slate-900 bg-white p-6 sm:p-8 shadow-md">
-            <CardHeader className="p-0 mb-6">
-              <div className="flex items-center justify-between mb-2">
-                <Badge
-                  variant="secondary"
-                  className="font-mono text-[10px] uppercase tracking-wider text-slate-700 bg-slate-100 border-slate-200"
-                >
-                  ORDER SUMMARY
-                </Badge>
-                <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                  30-Day Pass · Non-Recurring
+          {/* Clean Modern Checkout Card */}
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+            {/* Header: Plan & Price */}
+            <div className="pb-6 border-b border-slate-100">
+              <div className="flex items-center justify-between mb-1">
+                <h1 className="text-xl font-bold text-slate-900 tracking-tight">Mash Pro</h1>
+                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                  30-Day License
                 </span>
               </div>
-              <CardTitle className="text-2xl font-bold text-slate-900 font-sans">
-                Mash Pro
-              </CardTitle>
-              <CardDescription className="text-xs text-slate-600 font-sans mt-1">
-                Commercial AI agent workbench for spreadsheets &amp; statutory audit reconciliations.
-              </CardDescription>
-            </CardHeader>
+              <p className="text-xs text-slate-500 mb-5">
+                Full-featured AI workbench for spreadsheets &amp; audit reconciliations.
+              </p>
 
-            {/* Subscriber Identity Context */}
-            <div className="mb-5 p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center justify-between gap-2 text-xs font-sans">
-              <span className="text-slate-500 font-medium">Billed To Account</span>
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                  ₹1,999
+                </span>
+                <span className="text-xs text-slate-500 font-medium">/ month</span>
+                <span className="text-[11px] text-slate-400 ml-auto">Flat fee · No auto-debit</span>
+              </div>
+            </div>
+
+            {/* Account Context */}
+            <div className="py-4 border-b border-slate-100 flex items-center justify-between gap-3 text-xs">
+              <span className="text-slate-500">Account</span>
               {session ? (
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="font-semibold text-slate-900 font-mono flex items-center gap-1.5 truncate">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-                    <span className="truncate">{session.email}</span>
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                  <span className="font-medium text-slate-900 truncate max-w-[200px]">
+                    {session.email}
                   </span>
                   <button
                     type="button"
                     onClick={() => startGoogleSignIn("/checkout")}
-                    className="text-[11px] text-slate-500 hover:text-slate-900 underline shrink-0 cursor-pointer"
+                    className="text-[11px] text-slate-400 hover:text-slate-800 underline ml-1 cursor-pointer"
                   >
                     Switch
                   </button>
                 </div>
               ) : (
-                <span className="font-medium text-amber-700 font-mono text-[11px]">
-                  {sessionChecked ? "Google sign-in required" : "Checking session..."}
+                <span className="text-amber-700 font-medium">
+                  {sessionChecked ? "Sign-in required" : "Loading..."}
                 </span>
               )}
             </div>
 
-            {/* Features Included */}
-            <div className="space-y-3 pt-4 border-t border-slate-100 text-xs text-slate-700 font-sans">
+            {/* Included Benefits (Clean, Plain English) */}
+            <div className="py-5 space-y-3 border-b border-slate-100 text-xs text-slate-700">
               <div className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span className="font-semibold text-slate-900">
-                  High-volume daily practice capacity (2M 5-hr / 10M weekly token windows)
+                <span className="font-medium text-slate-900">
+                  Unlimited audit sessions for active practice
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>Priority frontier financial reasoning queue during peak deadlines</span>
+                <span>Access to frontier financial reasoning models</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>Multi-sheet cross-workbook batch audit reconciliations</span>
+                <span>Multi-sheet cross-workbook reconciliations &amp; report generation</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>Local-first workbook isolation (no cloud file storage)</span>
+                <span>Local-first privacy: client spreadsheets stay on your computer</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -420,88 +440,38 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            {/* Price Breakdown */}
-            <div className="mt-6 pt-5 border-t border-slate-100 space-y-2.5 font-sans">
-              <div className="flex justify-between text-xs text-slate-600">
-                <span>Mash Pro License (30 Days)</span>
-                <span className="font-mono font-medium text-slate-800">₹1,999.00</span>
-              </div>
-              <div className="flex justify-between text-xs text-slate-600">
-                <span className="flex items-center gap-1">
-                  Goods &amp; Services Tax (GST)
-                  <span className="text-[10px] text-slate-400 font-mono">(Exempt Sec 22)</span>
-                </span>
-                <span className="font-mono font-medium text-slate-800">₹0.00</span>
-              </div>
-              <div className="pt-3 border-t border-slate-100 flex justify-between items-baseline">
-                <span className="text-sm font-bold text-slate-900">Total Due Today</span>
-                <div className="text-right">
-                  <span className="text-3xl font-extrabold text-slate-900 font-sans tracking-tight">
-                    ₹1,999.00
-                  </span>
-                  <div className="text-[10px] text-slate-500 font-mono">
-                    One-time 30-day pass · Renew whenever needed
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Primary Action Button */}
-            <div className="mt-6 pt-2">
+            {/* Action Button */}
+            <div className="pt-6">
               {session ? (
                 <Button
                   type="button"
                   onClick={handlePay}
                   disabled={isProcessing}
-                  className="w-full h-12 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-md gap-2 cursor-pointer"
+                  className="w-full h-12 text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-xl shadow-xs gap-2 cursor-pointer transition-all"
                 >
-                  <Zap className="h-4 w-4 text-amber-400" />
-                  <span>{isProcessing ? "Opening Razorpay..." : "Pay ₹1,999 with Razorpay"}</span>
+                  <span>{isProcessing ? "Opening Payment..." : "Pay ₹1,999"}</span>
                 </Button>
               ) : (
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <Button
                     type="button"
                     onClick={() => startGoogleSignIn("/checkout")}
-                    className="w-full h-12 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-md gap-2 cursor-pointer"
+                    className="w-full h-12 text-sm font-semibold bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 rounded-xl shadow-xs gap-2.5 cursor-pointer transition-all"
                   >
-                    <span>Continue with Google to Checkout</span>
+                    <GoogleIcon className="h-4 w-4 shrink-0" />
+                    <span>Continue with Google</span>
                   </Button>
-                  <p className="text-center text-[11px] text-slate-500">
+                  <p className="text-center text-[11px] text-slate-400">
                     Sign in with the Google account you use in the Mash desktop app.
                   </p>
                 </div>
               )}
             </div>
 
-            {/* Legal Notice */}
-            <div className="mt-4 pt-4 border-t border-slate-100 text-center space-y-1 text-[11px] text-slate-500">
-              <p className="leading-relaxed">
-                By clicking Pay, you agree to our{" "}
-                <Link href="/terms" className="underline hover:text-slate-800">
-                  Terms of Use
-                </Link>
-                ,{" "}
-                <Link href="/privacy" className="underline hover:text-slate-800">
-                  Privacy Policy
-                </Link>
-                , and{" "}
-                <Link href="/policies" className="underline hover:text-slate-800">
-                  No-Refund Policy
-                </Link>
-                . All sales are final. AI outputs are assistive drafts and require independent professional review.
-              </p>
-            </div>
-          </Card>
-
-          {/* Safe Payment Guarantee Reassurance */}
-          <div className="mt-6 rounded-xl border border-slate-200/80 bg-slate-50/80 p-4 text-xs text-slate-600 font-sans flex items-start gap-3">
-            <ShieldCheck className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
-            <div>
-              <div className="font-semibold text-slate-800 mb-0.5">Safe Payment Guarantee</div>
-              <p className="text-[11px] text-slate-500 leading-relaxed">
-                UPI and card transactions are encrypted and processed securely by Razorpay. If funds are debited during a connection drop, automated webhooks activate your account within minutes or uncaptured debits auto-reverse within 5–7 business days (typically 24–48 hours for UPI).
-              </p>
+            {/* Subtle Trust Footer */}
+            <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
+              <ShieldCheck className="h-3.5 w-3.5 text-slate-500" />
+              <span>Processed securely by Razorpay · UPI, Cards, Netbanking</span>
             </div>
           </div>
         </main>
