@@ -28,11 +28,12 @@ export function WindowMockup({
       <div className="relative aspect-[16/10] w-full bg-slate-50 overflow-hidden">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
+          key={src}
           src={assetPath(src)}
           alt={alt}
           loading="eager"
           decoding="async"
-          className="h-full w-full object-cover object-top select-none transition-transform duration-500 group-hover:scale-[1.003]"
+          className="h-full w-full object-cover object-top select-none animate-mockup-fade transition-transform duration-500 group-hover:scale-[1.003]"
         />
       </div>
     </div>
