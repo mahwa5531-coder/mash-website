@@ -18,12 +18,12 @@ export function HeroSection() {
       alt: "Mash Dual-Pane Split: AI Chat beside Excel sheet verifying statutory audit table",
     },
     {
-      id: "tax-audit",
-      label: "Tax & 3CD Audit",
+      id: "ledger-testing",
+      label: "Audit Ledger Testing",
       icon: <FileSpreadsheet className="h-3.5 w-3.5" />,
-      file: "Tax_Audit / form_3cd_clause_testing.xlsx",
-      src: "/screenshots/excel_pw_light_maximized_sheet1.png",
-      alt: "Maximized Excel workbook showing Form 3CD schedule and tax reconciliation",
+      file: "Audit_Workpapers / general_ledger_substantive_testing.xlsx",
+      src: "/screenshots/excel_pw_light_maximized_sheet3.png",
+      alt: "Maximized audit ledger view showing journal entries with verified, matched, and flagged status badges",
     },
     {
       id: "trace",
@@ -35,11 +35,11 @@ export function HeroSection() {
     },
     {
       id: "deliverable",
-      label: "SA 230 Workpaper",
+      label: "SA 230 Audit Memo (.md)",
       icon: <FileCheck className="h-3.5 w-3.5" />,
-      file: "Audit_Deliverables / statutory_audit_fy26.xlsx",
-      src: "/screenshots/mash_single_pane_chat_light.png",
-      alt: "Focused chat view with direct download deliverable card for verified Excel workpaper",
+      file: "Audit_Workpapers / CARO_2020_Audit_Memorandum.md",
+      src: "/screenshots/mash_real_dual_pane_markdown_memo_light.png",
+      alt: "Dual-pane view showing AI agent on the left and CARO 2020 Audit Memorandum markdown working paper rendered on the right",
     },
   ];
 

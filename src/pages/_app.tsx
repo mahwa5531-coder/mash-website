@@ -21,7 +21,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
         {/* Favicons & App Icons */}
-        <link rel="icon" type="image/svg+xml" href={assetPath("/brand-logo.svg")} />
+        <link rel="icon" type="image/svg+xml" href={assetPath("/favicon.svg")} />
         <link rel="icon" type="image/png" sizes="32x32" href={assetPath("/brand-logo-32.png")} />
         <link rel="icon" type="image/png" sizes="16x16" href={assetPath("/brand-logo-16.png")} />
         <link rel="icon" href={assetPath("/favicon.ico")} sizes="any" />

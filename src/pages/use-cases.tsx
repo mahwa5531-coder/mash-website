@@ -30,9 +30,9 @@ export default function UseCasesPage() {
         "Auditing enterprise financial statements under Companies Act / CARO 2020 or US GAAP requires substantive testing across tens of thousands of vouchers. Statistical 5% sampling leaves material misstatements, unrecorded liabilities, and inventory cut-off discrepancies undetected.",
       solution:
         "Mash ingests multi-tab ledgers, trial balances, and fixed asset registers locally. The autonomous agent executes 100% voucher substantive testing, verifies debit/credit integrity, validates CARO 2020 clause disclosures, and flags year-end cut-off anomalies side-by-side on your screen.",
-      screenshot: "/screenshots/mash_real_llm_hero_dual_pane_top_light.png",
-      alt: "Mash dual-pane statutory audit workbench verifying journal vouchers",
-      activeFile: "Audit_Workpapers / statutory_vouching_fy26.xlsx",
+      screenshot: "/screenshots/excel_pw_light_maximized_sheet3.png",
+      alt: "Maximized general ledger voucher testing showing verified, matched, and flagged transaction badges",
+      activeFile: "Audit_Workpapers / general_ledger_substantive_testing.xlsx",
       metrics: [
         "100% substantive voucher coverage (zero sample-guessing)",
         "CARO 2020 & Schedule III disclosure checks",
@@ -50,8 +50,8 @@ export default function UseCasesPage() {
         "Tax audits demand meticulous clause-by-clause documentation under Form 3CD—including Section 43B(h) micro & small enterprise 45-day payment rules, TDS defaults (Section 40(a)(ia)), and cross-reconciling GSTR-2B purchase registers against accounting books to prevent inadmissible input tax credit (ITC).",
       solution:
         "Mash parses purchase registers, vendor MSME certificates, bank payment debits, and GSTR-2B data files side-by-side. The agent flags overdue MSME payables subject to interest disallowance, matches invoice-level GST ITC, and produces structured clause schedules for tax audit reports.",
-      screenshot: "/screenshots/excel_pw_light_maximized_sheet1.png",
-      alt: "Maximized spreadsheet showing Form 3CD tax audit schedule and ITC reconciliation",
+      screenshot: "/screenshots/mash_real_llm_hero_dual_pane_top_light.png",
+      alt: "Mash dual-pane split verifying purchase registers against GSTR-2B and Form 3CD schedules",
       activeFile: "Tax_Audit / form_3cd_clause_testing.xlsx",
       metrics: [
         "Section 43B(h) MSME 45-day payment tracking & disallowance computation",
@@ -89,10 +89,10 @@ export default function UseCasesPage() {
       problem:
         "Under Standard on Auditing (SA) 230 and PCAOB documentation rules, auditors must preserve the record of procedures performed, evidence obtained, and conclusions reached. Static AI outputs or copied numbers cannot be verified by signing audit partners or peer reviewers.",
       solution:
-        "Mash compiles transparent audit documentation. Every finding is accompanied by a step-by-step reasoning trail citing exact voucher numbers and workbook coordinates. Final deliverable workpapers export as native .xlsx files containing live, dynamic Excel formulas (=SUM, =AVERAGE, =XLOOKUP) for immediate client presentation.",
-      screenshot: "/screenshots/mash_single_pane_chat_light.png",
-      alt: "Agent chat showing SA 230 audit deliverable card with verified Excel export",
-      activeFile: "Audit_Workpapers / partner_review_working_papers.xlsx",
+        "Mash compiles transparent audit documentation. Every finding is accompanied by a step-by-step reasoning trail citing exact voucher numbers and workbook coordinates. Final deliverable workpapers render as executive markdown audit memos and export as native .xlsx files containing live, dynamic Excel formulas (=SUM, =AVERAGE, =XLOOKUP) for immediate client presentation.",
+      screenshot: "/screenshots/mash_real_dual_pane_markdown_memo_light.png",
+      alt: "Dual-pane interface displaying autonomous agent beside rendered CARO 2020 audit memorandum markdown working paper",
+      activeFile: "Audit_Workpapers / CARO_2020_Audit_Memorandum.md",
       metrics: [
         "SA 230 / PCAOB compliant audit documentation trail",
         "Native .xlsx workpaper exports with live dynamic formulas",
