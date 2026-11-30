@@ -19,7 +19,7 @@ Authentication to the Mash desktop software and cloud reasoning gateway is handl
     {
       id: "agent-and-tools",
       title: "2. Autonomous Desktop Agent & Local Execution",
-      content: `Mash operates as an autonomous desktop agent. When you prompt the agent to perform financial reconciliation or audit tasks, it executes local computational tools (such as Python scripts, DuckDB queries, and spreadsheet read/write commands) directly on your device.
+      content: `Mash operates as an autonomous desktop agent. When you prompt the agent to perform financial reconciliation or audit tasks, it executes local computational tools (such as Python scripts, local database queries, and spreadsheet read/write commands) directly on your device.
 
 By prompting the agent, you authorize it to:
 • Parse and evaluate local workbooks and files in designated workspaces;

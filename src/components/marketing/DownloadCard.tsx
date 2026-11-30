@@ -20,11 +20,11 @@ export function DownloadCard() {
         <Card className="rounded-2xl border-slate-200/90 shadow-sm p-8 md:p-12 text-center bg-white">
           <div className="max-w-xl mx-auto space-y-5">
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 font-sans tracking-tight">
-              Start auditing spreadsheets on Windows today.
+              Start auditing with an autonomous financial agent today.
             </h2>
 
             <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed font-sans">
-              Download the desktop application for financial ledgers, tax reconciliation, and audit workpapers.
+              Download Mash for Windows to scan ledgers, spot variances, and generate verified working papers directly on your PC.
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">

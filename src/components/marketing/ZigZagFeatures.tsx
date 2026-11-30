@@ -32,16 +32,16 @@ interface ZigZagItem {
 const ZIGZAG_ITEMS: ZigZagItem[] = [
   {
     id: "dual-pane",
-    badge: "AUDIT WORKBENCH",
-    title: "Dual-Pane Split: AI Audit Partner Beside Your Live Workbooks.",
+    badge: "DESKTOP WORKBENCH",
+    title: "Your spreadsheet on the right. Your autonomous agent on the left.",
     subtitle: "Review flagged voucher lines and audit findings without leaving your sheet.",
     description:
-      "Mash docks an autonomous audit assistant directly beside your active Excel spreadsheet. Prompt the assistant to verify journal vouchers, calculate quarterly variance percentages, or investigate suspicious accounts while watching your workbook update live on your screen.",
+      "Mash docks an autonomous audit agent directly beside your active Excel spreadsheet. Prompt the agent to verify journal vouchers, calculate quarterly variance percentages, or investigate suspicious accounts while watching your workbook update live on your screen.",
     proofPoints: [
       {
         icon: <Layers className="h-4 w-4 text-slate-800" />,
         label: "Side-by-Side Audit Canvas",
-        detail: "Keep general ledgers open alongside the assistant without juggling multiple Excel windows.",
+        detail: "Keep general ledgers open alongside the agent without juggling multiple Excel windows.",
       },
       {
         icon: <CheckCircle2 className="h-4 w-4 text-emerald-600" />,
@@ -50,21 +50,21 @@ const ZIGZAG_ITEMS: ZigZagItem[] = [
       },
       {
         icon: <Search className="h-4 w-4 text-slate-800" />,
-        label: "Eliminate Manual VLOOKUPs",
+        label: "Cross-Workbook Intelligence",
         detail: "Cross-reference account codes, tax rates, and voucher dates automatically across multi-tab files.",
       },
     ],
     screenshot: "/screenshots/mash_real_llm_hero_dual_pane_top_light.png",
-    alt: "Mash dual-pane split workspace showing chat on left and Excel workbook with reconciliation table on right",
+    alt: "Mash dual-pane split workspace showing agent on left and Excel workbook with reconciliation table on right",
     activeFile: "Audit_Deliverables / mash_full_feature_audit.xlsx",
     windowBadge: "Live Audit Execution",
     reverseLayout: false,
   },
   {
     id: "full-scope-audit",
-    badge: "STATUTORY RECONCILIATION",
-    title: "Full-Scope Transaction Auditing: Moving Beyond Risky Sampling.",
-    subtitle: "Scan 100% of journal vouchers across multi-tab workbooks in seconds.",
+    badge: "100% RECONCILIATION",
+    title: "Audit 100% of transactions. Stop guessing with 5% sampling.",
+    subtitle: "Scan every journal voucher across multi-tab workbooks in seconds.",
     description:
       "Manual 5% sampling leaves material errors and fraud risks undetected. Mash scans every single voucher line across multiple ledger tabs, performing automated debit/credit balancing, bank feed matching, and Benford's Law anomaly checks in seconds.",
     proofPoints: [
@@ -92,9 +92,9 @@ const ZIGZAG_ITEMS: ZigZagItem[] = [
   },
   {
     id: "audit-trace",
-    badge: "WORKPAPER TRANSPARENCY",
-    title: "Step-by-Step Audit Trail: Documented Proof for Review Partners.",
-    subtitle: "Every calculation is backed by an auditable deduction trail.",
+    badge: "AUDIT INTEGRITY",
+    title: "Every calculation cited. Ready for senior partner review.",
+    subtitle: "Every calculation is backed by an auditable step-by-step reasoning trail.",
     description:
       "Black-box AI is unacceptable in statutory audits. Mash details every voucher checked, every formula verified, and every intermediate ledger step. Review partners can inspect the exact reasoning trail before signing off on working papers.",
     proofPoints: [
@@ -115,7 +115,7 @@ const ZIGZAG_ITEMS: ZigZagItem[] = [
       },
     ],
     screenshot: "/screenshots/mash_single_pane_chat_thought_expanded_light.png",
-    alt: "Agent chat showing expanded thought steps and audit verification checkpoints",
+    alt: "Agent session showing expanded thought steps and audit verification checkpoints",
     activeFile: "Audit_Reports / reconciliation_trace.log",
     windowBadge: "Audit Trail Trace",
     reverseLayout: false,
@@ -123,15 +123,15 @@ const ZIGZAG_ITEMS: ZigZagItem[] = [
   {
     id: "focused-chat",
     badge: "CLIENT DELIVERABLES",
-    title: "Instant Audit Schedules & Verified Client Deliverables.",
-    subtitle: "Generate working papers with live formulas intact.",
+    title: "Export verified working papers with live Excel formulas intact.",
+    subtitle: "Generate working papers with real formulas and executive memos.",
     description:
-      "Collapse the spreadsheet pane when discussing strategic accounting opinions or drafting audit memorandums. When finished, export final audit schedules as native .xlsx workbooks with working formulas intact for clients or review committees.",
+      "Collapse the spreadsheet pane when discussing strategic accounting opinions or drafting audit memorandums. When finished, export final audit schedules as native .xlsx workbooks with working formulas intact (=SUM, =AVERAGE, =XLOOKUP) for clients or review committees.",
     proofPoints: [
       {
         icon: <FileSpreadsheet className="h-4 w-4 text-slate-800" />,
         label: "Working Formula Integrity",
-        detail: "Exported workbooks retain real Excel formulas (=SUM, =AVERAGE) rather than static values.",
+        detail: "Exported workbooks retain real Excel formulas rather than static pasted values.",
       },
       {
         icon: <FileCheck2 className="h-4 w-4 text-emerald-600" />,
@@ -140,12 +140,12 @@ const ZIGZAG_ITEMS: ZigZagItem[] = [
       },
       {
         icon: <ShieldCheck className="h-4 w-4 text-emerald-600" />,
-        label: "Local-First File Privacy",
-        detail: "Raw Excel workbooks and DuckDB tables stay on your local PC with zero cloud file storage.",
+        label: "Local-First Privacy",
+        detail: "Raw Excel workbooks stay strictly on your local PC with zero cloud file storage.",
       },
     ],
     screenshot: "/screenshots/mash_single_pane_chat_light.png",
-    alt: "Single-pane focused chat view with statutory audit deliverable card",
+    alt: "Single-pane focused agent view with statutory audit deliverable card",
     activeFile: "Agent_Session / financial_statutory_audit.md",
     windowBadge: "Executive Deliverables",
     reverseLayout: true,

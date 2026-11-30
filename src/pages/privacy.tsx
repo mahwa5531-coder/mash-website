@@ -71,7 +71,7 @@ Mash does NOT collect, upload, or store your raw client spreadsheets (.xlsx, .cs
       title: "3. Local-First Architecture & Data Isolation Covenant",
       content: `Unlike conventional cloud AI platforms that ingest, parse, and store entire files on remote servers, Mash is engineered with a strict Local-First Data Isolation architecture:
 
-1. Local File Confinement: 100% of your financial workbooks, formulas, DuckDB SQL tables, and file modifications remain stored exclusively on your local computer's physical drive and in system RAM.
+1. Local File Confinement: 100% of your financial workbooks, formulas, local database tables, and file modifications remain stored exclusively on your local computer's physical drive and in system RAM.
 2. In-Flight Token Minimization: When you ask a question, the local engine extracts only the specific cell values or summary rows necessary to answer your prompt. Only these minimal extracted snippets—never the raw 50MB workbook—are transmitted in-flight over TLS 1.3 to compute the analytical answer.
 3. Ephemeral Cloud Transit: Mash cloud servers act as a pass-through tunnel for metering and do not store prompts, completions, or workbooks in any database.
 4. ICAI & Fiduciary Responsibility: Keeping raw client files local helps practicing Chartered Accountants uphold client confidentiality under Clause (1) of Part I of the Second Schedule to the Chartered Accountants Act, 1949. Under the DPDP Act, 2023, your firm remains the Data Fiduciary and is responsible for client authorization and redacting sensitive identifiers where required before querying cloud AI models.`,

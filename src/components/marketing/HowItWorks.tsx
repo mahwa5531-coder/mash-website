@@ -1,5 +1,5 @@
 import * as React from "react";
-import { FileSpreadsheet, MessageSquare, CheckCircle2 } from "lucide-react";
+import { FileSpreadsheet, Cpu, FileCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
 export function HowItWorks() {
@@ -7,23 +7,23 @@ export function HowItWorks() {
     {
       number: "01",
       icon: <FileSpreadsheet className="h-5 w-5 text-slate-800" />,
-      title: "Open Any Workbook",
+      title: "Connect Local Workbooks",
       description:
-        "Select your .xlsx or .csv spreadsheets directly from your local computer. Supports complex multi-tab audit ledgers with zero file conversions or cloud uploads.",
+        "Select client .xlsx, .xls, or .csv files directly from your computer. The agent inspects sheets, column headers, and transaction tables in seconds with zero cloud file storage.",
     },
     {
       number: "02",
-      icon: <MessageSquare className="h-5 w-5 text-slate-800" />,
-      title: "Ask in Plain English",
+      icon: <Cpu className="h-5 w-5 text-slate-800" />,
+      title: "Autonomous Multi-Step Audit",
       description:
-        "Prompt the assistant to check tax calculations, detect ledger variances, reconcile accounts, or cross-reference quarterly expenses in seconds.",
+        "Assign an audit objective—such as spotting trial balance discrepancies, matching purchase registers against bank feeds, or checking Benford's Law anomalies. The agent tests 100% of transactions.",
     },
     {
       number: "03",
-      icon: <CheckCircle2 className="h-5 w-5 text-slate-800" />,
-      title: "Verify Side-by-Side",
+      icon: <FileCheck className="h-5 w-5 text-slate-800" />,
+      title: "Verified Working Papers",
       description:
-        "Inspect highlighted discrepancy rows and live formulas in the built-in spreadsheet canvas. Export verified reports directly on your local PC without uploading workbooks to cloud storage.",
+        "Review highlighted variance rows on the spreadsheet canvas. The agent writes executive audit memorandums and exports native Excel workpapers with live, working formulas intact.",
     },
   ];
 
@@ -32,13 +32,13 @@ export function HowItWorks() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <Badge variant="secondary" className="mb-3 text-[11px] font-mono uppercase tracking-wider font-semibold">
-            SIMPLE WORKFLOW
+            AUTONOMOUS AGENT WORKFLOW
           </Badge>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-2 mb-3 font-sans">
-            How Mash works in three simple steps.
+            How the Mash agent audits your spreadsheets.
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed font-sans">
-            No complex setup. No developer tools needed. Run deep audits directly on your spreadsheets.
+            From local workbook ingestion to verified deliverables, the agent executes full-scope audit routines autonomously.
           </p>
         </div>
 

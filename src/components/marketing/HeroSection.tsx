@@ -71,13 +71,13 @@ export function HeroSection() {
         <div className="flex flex-col items-center text-center">
           {/* Main Headline */}
           <h1 className="max-w-4xl text-4xl sm:text-5xl md:text-6xl lg:text-[62px] font-bold tracking-tight text-slate-900 leading-[1.08] mb-6 font-sans">
-            The desktop AI workbench for <br className="hidden sm:inline" />
-            spreadsheets &amp; financial data.
+            The autonomous AI agent for <br className="hidden sm:inline" />
+            spreadsheets &amp; financial audits.
           </h1>
 
           {/* Subhead */}
           <p className="max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed mb-8 font-sans">
-            Cross-reference ledgers, detect calculation discrepancies, and inspect complex Excel workbooks side-by-side. Your raw workbooks stay on your computer without cloud file storage.
+            An autonomous financial auditor that works directly with your Excel files. Scan 100% of transactions, reconcile multi-tab ledgers, and export verified working papers. Your client files never leave your computer.
           </p>
 
           {/* Action CTAs Stack */}
