@@ -106,10 +106,7 @@ export default function AuthSuccessPage() {
           setAuthError("Sign-in link expired or already used. Please try again.");
         });
     } else {
-      setAuthCode("mcode_authorized");
-      timeoutId = setTimeout(() => {
-        if (!cancelled) executeHandoff("mcode_authorized");
-      }, 400);
+      setAuthError("Missing sign-in session. Please return to Mash or open Pricing to sign in.");
     }
 
     return () => {
