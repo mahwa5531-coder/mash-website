@@ -68,10 +68,21 @@ export default function AuthSuccessPage() {
   const [authError, setAuthError] = React.useState<string | null>(null);
   const [isRedirectingWeb, setIsRedirectingWeb] = React.useState(false);
 
+  const loopbackPort = React.useMemo(() => {
+    const raw = router.query.loopback_port as string | undefined;
+    if (!raw) return null;
+    const n = Number(raw);
+    return Number.isInteger(n) && n >= 1024 && n <= 65535 ? n : null;
+  }, [router.query.loopback_port]);
+
   const executeHandoff = React.useCallback((code: string) => {
+    if (loopbackPort) {
+      window.location.href = `http://127.0.0.1:${loopbackPort}/api/auth/callback?code=${encodeURIComponent(code)}`;
+      return;
+    }
     const protocolUrl = `mash://auth/callback?code=${encodeURIComponent(code)}`;
     triggerDesktopHandoff(protocolUrl, "/api/auth/login", { code });
-  }, []);
+  }, [loopbackPort]);
 
   React.useEffect(() => {
     if (!router.isReady) return;
@@ -124,7 +135,9 @@ export default function AuthSuccessPage() {
     executeHandoff(effectiveCode);
   };
 
-  const protocolHref = `mash://auth/callback?code=${encodeURIComponent(authCode)}`;
+  const protocolHref = loopbackPort
+    ? `http://127.0.0.1:${loopbackPort}/api/auth/callback?code=${encodeURIComponent(authCode)}`
+    : `mash://auth/callback?code=${encodeURIComponent(authCode)}`;
 
   return (
     <>
