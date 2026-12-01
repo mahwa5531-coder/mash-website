@@ -76,12 +76,23 @@ export default function AuthSuccessPage() {
   }, [router.query.loopback_port]);
 
   const executeHandoff = React.useCallback((code: string) => {
-    if (loopbackPort) {
-      window.location.href = `http://127.0.0.1:${loopbackPort}/api/auth/callback?code=${encodeURIComponent(code)}`;
-      return;
+    // 1. Background loopback (no-cors): silently unlocks Mash even if user clicks Cancel on browser popup
+    const port = loopbackPort || 8000;
+    try {
+      fetch(`http://127.0.0.1:${port}/api/auth/callback?code=${encodeURIComponent(code)}`, {
+        mode: "no-cors",
+      }).catch(() => {});
+    } catch {
+      // Loopback inactive when desktop app is closed
     }
+
+    // 2. Foreground OS protocol: triggers "Open Mash?" / "Cancel" to bring Mash window to front
     const protocolUrl = `mash://auth/callback?code=${encodeURIComponent(code)}`;
-    triggerDesktopHandoff(protocolUrl, "/api/auth/login", { code });
+    try {
+      window.location.href = protocolUrl;
+    } catch {
+      // Handled by browser
+    }
   }, [loopbackPort]);
 
   React.useEffect(() => {
@@ -135,9 +146,7 @@ export default function AuthSuccessPage() {
     executeHandoff(effectiveCode);
   };
 
-  const protocolHref = loopbackPort
-    ? `http://127.0.0.1:${loopbackPort}/api/auth/callback?code=${encodeURIComponent(authCode)}`
-    : `mash://auth/callback?code=${encodeURIComponent(authCode)}`;
+  const protocolHref = `mash://auth/callback?code=${encodeURIComponent(authCode)}`;
 
   return (
     <>
