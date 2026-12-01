@@ -93,14 +93,15 @@ export function consumePostAuthRedirect(): string | null {
   return target;
 }
 
-export function startGoogleSignIn(postAuthPath?: string): void {
+export function startGoogleSignIn(postAuthPath?: string, loopbackPort?: number | null): void {
   if (typeof window === "undefined") return;
   if (postAuthPath) {
     window.sessionStorage.setItem(POST_AUTH_KEY, postAuthPath);
   } else {
     window.sessionStorage.removeItem(POST_AUTH_KEY);
   }
-  window.location.href = `${SITE_CONFIG.apiUrl}/v1/auth/oauth/google`;
+  const query = loopbackPort ? `?loopback_port=${loopbackPort}` : "";
+  window.location.href = `${SITE_CONFIG.apiUrl}/v1/auth/oauth/google${query}`;
 }
 
 export class ApiError extends Error {

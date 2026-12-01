@@ -184,7 +184,7 @@ export default function AuthSuccessPage() {
                 {authError}{" "}
                 <button
                   type="button"
-                  onClick={() => startGoogleSignIn()}
+                  onClick={() => startGoogleSignIn(undefined, loopbackPort)}
                   className="text-blue-600 hover:text-blue-700 underline font-medium cursor-pointer transition-colors"
                 >
                   Try again
