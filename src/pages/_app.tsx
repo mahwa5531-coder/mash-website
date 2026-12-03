@@ -16,7 +16,7 @@ export default function App({ Component, pageProps }: AppProps) {
       <Head>
         <title>{`${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`}</title>
         <meta name="description" content={SITE_CONFIG.subhead} />
-        <meta name="author" content="Mash Engineering Team" />
+        <meta name="author" content="CoAuditz Engineering Team" />
         <meta name="theme-color" content="#FAF9F6" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
@@ -33,7 +33,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
         
         {/* OpenGraph / Social Sharing */}
-        <meta property="og:site_name" content="Mash" />
+        <meta property="og:site_name" content="CoAuditz" />
         <meta property="og:title" content={`${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`} />
         <meta property="og:description" content={SITE_CONFIG.subhead} />
         <meta property="og:type" content="website" />
@@ -41,7 +41,7 @@ export default function App({ Component, pageProps }: AppProps) {
         <meta property="og:image" content={`${SITE_CONFIG.url}/screenshots/mash_real_llm_hero_dual_pane_top_light.png`} />
         <meta property="og:image:width" content="1440" />
         <meta property="og:image:height" content="900" />
-        <meta property="og:image:alt" content="Mash Autonomous AI Workbench Dual-Pane View" />
+        <meta property="og:image:alt" content="CoAuditz Autonomous AI Workbench Dual-Pane View" />
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />

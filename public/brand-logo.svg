@@ -6,11 +6,9 @@
   <defs>
     <!-- Global horizontal gradient across the entire knot (matches master PNG) -->
     <linearGradient id="grad-sunset-original" gradientUnits="userSpaceOnUse" x1="54" y1="512" x2="970" y2="512">
-      <stop offset="0%" stop-color="#323573" />
-      <stop offset="25%" stop-color="#453c6e" />
-      <stop offset="45%" stop-color="#764c61" />
-      <stop offset="65%" stop-color="#a8654b" />
-      <stop offset="100%" stop-color="#d97d37" />
+      <stop offset="0%" stop-color="#2b89ff" />
+      <stop offset="50%" stop-color="#2570f6" />
+      <stop offset="100%" stop-color="#822efe" />
     </linearGradient>
   </defs>
   <g id="layer-celtic-knot" inkscape:groupmode="layer" inkscape:label="Celtic Knot Master">

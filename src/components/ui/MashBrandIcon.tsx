@@ -3,21 +3,22 @@ import { assetPath } from "@/lib/utils";
 
 export interface MashBrandIconProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   size?: number | string;
+  variant?: "light" | "dark";
   className?: string;
 }
 
 /**
- * Official MASH Celtic Infinity Knot Gradient Brand Icon.
- * Uses responsive multi-density pixel-sharpened assets (1x, 2x, 3x) for ultra-high clarity across all displays.
+ * CoAuditz Celtic Rosette Knot Brand Icon (2A blue-violet gradient on light, crisp white on dark).
  */
 export function MashBrandIcon({
   size = 24,
+  variant = "light",
   className = "",
-  alt = "MASH Brand Mark",
+  alt = "CoAuditz Brand Mark",
   ...props
 }: MashBrandIconProps) {
   const pixelSize = typeof size === "number" ? `${size}px` : size;
-  const svgSrc = assetPath("/brand-logo.svg");
+  const svgSrc = assetPath(variant === "dark" ? "/brand-logo-white.svg" : "/brand-logo.svg");
 
   return (
     <img

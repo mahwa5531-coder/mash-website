@@ -1,21 +1,26 @@
 import * as React from "react";
 import Link from "next/link";
 import { MashBrandIcon } from "@/components/ui/MashBrandIcon";
-import { cn } from "@/lib/utils";
+import { assetPath, cn } from "@/lib/utils";
 
 interface BrandLockupProps {
   size?: "sm" | "default" | "lg";
+  variant?: "light" | "dark";
   href?: string;
   className?: string;
 }
 
 export function BrandLockup({
   size = "default",
+  variant = "light",
   href = "/",
   className,
 }: BrandLockupProps) {
-  const iconSize = size === "sm" ? 22 : size === "lg" ? 32 : 26;
-  const textSize = size === "sm" ? "text-sm" : size === "lg" ? "text-lg" : "text-base";
+  const iconSize = size === "sm" ? 24 : size === "lg" ? 36 : 28;
+  const wordmarkHeight = size === "sm" ? 21 : size === "lg" ? 31 : 24;
+  const wordmarkSrc = assetPath(
+    variant === "dark" ? "/coauditz-wordmark-dark.svg" : "/coauditz-wordmark.svg"
+  );
 
   const content = (
     <div
@@ -26,16 +31,18 @@ export function BrandLockup({
     >
       <MashBrandIcon
         size={iconSize}
+        variant={variant}
         className="transition-transform duration-200 group-hover:scale-105 shrink-0"
       />
-      <span
-        className={cn(
-          "font-bold text-slate-900 tracking-[-0.03em] font-sans transition-colors group-hover:text-slate-950",
-          textSize
-        )}
-      >
-        Mash
-      </span>
+      <img
+        src={wordmarkSrc}
+        alt="CoAuditz"
+        height={wordmarkHeight}
+        style={{ height: `${wordmarkHeight}px`, width: "auto" }}
+        className="shrink-0 select-none object-contain"
+        draggable={false}
+        decoding="async"
+      />
     </div>
   );
 

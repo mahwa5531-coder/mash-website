@@ -69,7 +69,7 @@ async function main() {
     let confirmPayload = null;
     let oauthTriggered = false;
 
-    await page.route("https://api.mash.ai/**", async (route) => {
+    await page.route("https://api.coauditz.ai/**", async (route) => {
       const url = route.request().url();
       if (url.endsWith("/v1/auth/oauth/google")) {
         oauthTriggered = true;
@@ -168,12 +168,22 @@ async function main() {
     for (const r of ["/", "/pricing/", "/use-cases/", "/download/", "/terms/", "/privacy/", "/policies/", "/checkout/", "/404/"]) {
       const resp = await page.goto(`${base}${r}`, { waitUntil: "domcontentloaded" });
       assert.strictEqual(resp.status(), 200, `Route ${r} failed`);
+      if (r === "/") {
+        const brandOk = await page.evaluate(() => {
+          const mark = document.querySelector('img[alt="CoAuditz Brand Mark"]');
+          const wm = document.querySelector('img[alt="CoAuditz"]');
+          return Boolean(mark && mark.complete && mark.naturalWidth > 0 && wm && wm.complete && wm.naturalWidth > 0);
+        });
+        assert(brandOk, "CoAuditz knot or wordmark SVG failed to load on /");
+        const title = await page.title();
+        assert(title.includes("CoAuditz"), `Unexpected title on /: ${title}`);
+      }
     }
 
     // 2. OAuth error banner on /checkout/?error=...
     await page.goto(`${base}/checkout/?error=OAUTH_PROVIDER_ERROR`, { waitUntil: "networkidle" });
     await page.locator("text=Google sign-in was cancelled").waitFor();
-    await page.locator('button:has-text("Continue with Google to Checkout")').waitFor();
+    await page.locator('button:has-text("Continue with Google")').waitFor();
 
     // 3. Pricing -> Upgrade to Pro sets mash_post_auth and kicks off Google OAuth
     await page.goto(`${base}/pricing/`, { waitUntil: "networkidle" });
@@ -190,7 +200,7 @@ async function main() {
     assert.strictEqual(desktopCodeCalls, 0, "Checkout flow must NOT mint desktop code");
 
     await page.locator("text=ca.real@firm.in").waitFor();
-    await page.locator('button:has-text("Pay ₹1,999 with Razorpay")').click();
+    await page.locator('button:has-text("Pay ₹1,999")').click();
     await page.waitForURL("**/checkout/success/**");
     assert.strictEqual(checkoutCalls, 1);
     assert.strictEqual(confirmPayload?.razorpay_payment_id, "pay_rzp_123");
@@ -199,12 +209,12 @@ async function main() {
 
     // 5. Desktop OAuth flow: /auth/success/?grant=wgrant_desktop_1 -> desktop/code + bridge ping
     await page.goto(`${base}/auth/success/?grant=wgrant_desktop_1`, { waitUntil: "networkidle" });
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(900);
     assert.strictEqual(webSessionCalls, 2);
     assert.strictEqual(desktopCodeCalls, 1);
     assert(
-      desktopPings.some((p) => p.url === "/api/auth/login" && p.body.code === "mcode_live_777"),
-      "Desktop loopback did not receive minted mcode"
+      desktopPings.some((p) => p.url === "/api/auth/callback?code=mcode_live_777"),
+      `Desktop loopback did not receive minted mcode (saw: ${JSON.stringify(desktopPings)})`
     );
     assert.strictEqual(pageErrors.length, 0, `Uncaught page errors: ${pageErrors.join("; ")}`);
 

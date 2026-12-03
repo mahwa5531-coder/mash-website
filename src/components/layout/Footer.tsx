@@ -80,7 +80,7 @@ export function Footer() {
         {/* Bottom Sub-bar: Copyright Only, Clean and Simple */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400">
           <div>
-            &copy; {new Date().getFullYear()} Mash. All rights reserved.
+            &copy; {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
           </div>
           <div>
             <span>India</span>

@@ -13,11 +13,11 @@ export default function DownloadPage() {
         <title>{`Download ${SITE_CONFIG.name} for Windows`}</title>
         <meta
           name="description"
-          content="Download Mash for Windows. The autonomous desktop AI agent for Chartered Accountants, CPAs, and auditors."
+          content="Download CoAuditz for Windows. The autonomous desktop AI agent for Chartered Accountants, CPAs, and auditors."
         />
         <link rel="canonical" href={`${SITE_CONFIG.url}/download/`} />
-        <meta property="og:title" content="Download Mash for Windows" />
-        <meta property="og:description" content="Official Windows installer for Mash. Local-first file isolation with zero cloud file storage." />
+        <meta property="og:title" content="Download CoAuditz for Windows" />
+        <meta property="og:description" content="Official Windows installer for CoAuditz. Local-first file isolation with zero cloud file storage." />
         <meta property="og:url" content={`${SITE_CONFIG.url}/download/`} />
       </Head>
 
@@ -25,7 +25,7 @@ export default function DownloadPage() {
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-4 font-sans">
-              Download Mash for Windows
+              Download CoAuditz for Windows
             </h1>
             <p className="text-base text-slate-600 leading-relaxed font-sans">
               The autonomous desktop AI agent for Chartered Accountants, CPAs, and auditors.
@@ -36,7 +36,7 @@ export default function DownloadPage() {
           <Card className="border-slate-200/90 shadow-sm p-10 md:p-14 mb-12 bg-white text-center">
             <div className="max-w-xl mx-auto space-y-6">
               <h2 className="text-3xl font-bold text-slate-900 font-sans tracking-tight">
-                Mash for Windows
+                CoAuditz for Windows
               </h2>
 
               <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed font-sans">
@@ -47,7 +47,7 @@ export default function DownloadPage() {
                 <a href={SITE_CONFIG.installer.downloadPath} download>
                   <Button size="lg" className="gap-2.5 text-sm px-8 h-13 font-semibold shadow-md bg-slate-900 hover:bg-slate-800 text-white w-full sm:w-auto">
                     <Download className="h-4 w-4" />
-                    <span>Download Mash for Windows (.exe)</span>
+                    <span>Download CoAuditz for Windows (.exe)</span>
                   </Button>
                 </a>
               </div>

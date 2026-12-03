@@ -29,7 +29,7 @@ export default function UseCasesPage() {
       problem:
         "Auditing enterprise financial statements under Companies Act / CARO 2020 or US GAAP requires substantive testing across tens of thousands of vouchers. Statistical 5% sampling leaves material misstatements, unrecorded liabilities, and inventory cut-off discrepancies undetected.",
       solution:
-        "Mash ingests multi-tab ledgers, trial balances, and fixed asset registers locally. The autonomous agent executes 100% voucher substantive testing, verifies debit/credit integrity, validates CARO 2020 clause disclosures, and flags year-end cut-off anomalies side-by-side on your screen.",
+        "CoAuditz ingests multi-tab ledgers, trial balances, and fixed asset registers locally. The autonomous agent executes 100% voucher substantive testing, verifies debit/credit integrity, validates CARO 2020 clause disclosures, and flags year-end cut-off anomalies side-by-side on your screen.",
       screenshot: "/screenshots/excel_pw_light_maximized_sheet3.png",
       alt: "Maximized general ledger voucher testing showing verified, matched, and flagged transaction badges",
       activeFile: "Audit_Workpapers / general_ledger_substantive_testing.xlsx",
@@ -49,9 +49,9 @@ export default function UseCasesPage() {
       problem:
         "Tax audits demand meticulous clause-by-clause documentation under Form 3CD—including Section 43B(h) micro & small enterprise 45-day payment rules, TDS defaults (Section 40(a)(ia)), and cross-reconciling GSTR-2B purchase registers against accounting books to prevent inadmissible input tax credit (ITC).",
       solution:
-        "Mash parses purchase registers, vendor MSME certificates, bank payment debits, and GSTR-2B data files side-by-side. The agent flags overdue MSME payables subject to interest disallowance, matches invoice-level GST ITC, and produces structured clause schedules for tax audit reports.",
+        "CoAuditz parses purchase registers, vendor MSME certificates, bank payment debits, and GSTR-2B data files side-by-side. The agent flags overdue MSME payables subject to interest disallowance, matches invoice-level GST ITC, and produces structured clause schedules for tax audit reports.",
       screenshot: "/screenshots/mash_real_llm_hero_dual_pane_top_light.png",
-      alt: "Mash dual-pane split verifying purchase registers against GSTR-2B and Form 3CD schedules",
+      alt: "CoAuditz dual-pane split verifying purchase registers against GSTR-2B and Form 3CD schedules",
       activeFile: "Tax_Audit / form_3cd_clause_testing.xlsx",
       metrics: [
         "Section 43B(h) MSME 45-day payment tracking & disallowance computation",
@@ -69,7 +69,7 @@ export default function UseCasesPage() {
       problem:
         "Forensic audits, internal investigations, and NPA reviews require detecting deliberate evasion techniques—such as splitting invoices just below partner approval thresholds (e.g., ₹49,999 or $10,000), round-tripping transactions between related parties, or fake invoice runs.",
       solution:
-        "Mash runs first- and second-digit Benford's Law distribution analysis across the entire ledger population. It flags clustered payments just beneath statutory or internal approval thresholds, highlights identical amounts paid to multiple vendor accounts, and isolates anomalous weekend or off-hour postings.",
+        "CoAuditz runs first- and second-digit Benford's Law distribution analysis across the entire ledger population. It flags clustered payments just beneath statutory or internal approval thresholds, highlights identical amounts paid to multiple vendor accounts, and isolates anomalous weekend or off-hour postings.",
       screenshot: "/screenshots/mash_single_pane_chat_thought_expanded_light.png",
       alt: "Forensic deduction checkpoints showing Benford's law anomaly detection",
       activeFile: "Forensic_Audit / benfords_law_threshold_evasion.log",
@@ -89,7 +89,7 @@ export default function UseCasesPage() {
       problem:
         "Under Standard on Auditing (SA) 230 and PCAOB documentation rules, auditors must preserve the record of procedures performed, evidence obtained, and conclusions reached. Static AI outputs or copied numbers cannot be verified by signing audit partners or peer reviewers.",
       solution:
-        "Mash compiles transparent audit documentation. Every finding is accompanied by a step-by-step reasoning trail citing exact voucher numbers and workbook coordinates. Final deliverable workpapers render as executive markdown audit memos and export as native .xlsx files containing live, dynamic Excel formulas (=SUM, =AVERAGE, =XLOOKUP) for immediate client presentation.",
+        "CoAuditz compiles transparent audit documentation. Every finding is accompanied by a step-by-step reasoning trail citing exact voucher numbers and workbook coordinates. Final deliverable workpapers render as executive markdown audit memos and export as native .xlsx files containing live, dynamic Excel formulas (=SUM, =AVERAGE, =XLOOKUP) for immediate client presentation.",
       screenshot: "/screenshots/mash_real_dual_pane_markdown_memo_light.png",
       alt: "Dual-pane interface displaying autonomous agent beside rendered CARO 2020 audit memorandum markdown working paper",
       activeFile: "Audit_Workpapers / CARO_2020_Audit_Memorandum.md",
@@ -109,11 +109,11 @@ export default function UseCasesPage() {
         <title>Use Cases — {SITE_CONFIG.name} for CAs, CPAs &amp; Auditors</title>
         <meta
           name="description"
-          content="Explore real-world assurance workflows for Mash: Statutory CARO 2020 audits, Form 3CD tax clause testing, Benford's Law forensic checks, and SA 230 working papers."
+          content="Explore real-world assurance workflows for CoAuditz: Statutory CARO 2020 audits, Form 3CD tax clause testing, Benford's Law forensic checks, and SA 230 working papers."
         />
         <link rel="canonical" href={`${SITE_CONFIG.url}/use-cases/`} />
-        <meta property="og:title" content="Mash Use Cases — Statutory, Tax, Forensic &amp; SA 230 Working Papers" />
-        <meta property="og:description" content="Explore real-world audit workflows for Mash on Windows with local-first file isolation." />
+        <meta property="og:title" content="CoAuditz Use Cases — Statutory, Tax, Forensic &amp; SA 230 Working Papers" />
+        <meta property="og:description" content="Explore real-world audit workflows for CoAuditz on Windows with local-first file isolation." />
         <meta property="og:url" content={`${SITE_CONFIG.url}/use-cases/`} />
       </Head>
 
@@ -129,7 +129,7 @@ export default function UseCasesPage() {
               audit &amp; assurance practice.
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-sans">
-              See how Chartered Accountants, CPAs, statutory auditors, and tax practitioners use Mash to automate substantive vouching, regulatory compliance, and partner-ready deliverables.
+              See how Chartered Accountants, CPAs, statutory auditors, and tax practitioners use CoAuditz to automate substantive vouching, regulatory compliance, and partner-ready deliverables.
             </p>
           </div>
 
@@ -176,7 +176,7 @@ export default function UseCasesPage() {
 
                     <div>
                       <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-2 font-mono">
-                        The Mash Solution
+                        The CoAuditz Solution
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
                         {cs.solution}
@@ -208,7 +208,7 @@ export default function UseCasesPage() {
                   {/* Right: Real App Visual Mockup */}
                   <div>
                     <WindowMockup
-                      title={`Mash — ${cs.title}`}
+                      title={`CoAuditz — ${cs.title}`}
                       activeFile={cs.activeFile}
                       badge={cs.badge}
                       src={cs.screenshot}

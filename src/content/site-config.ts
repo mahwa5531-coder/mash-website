@@ -29,20 +29,20 @@ export interface SiteConfig {
 }
 
 export const SITE_CONFIG: SiteConfig = {
-  name: "Mash",
+  name: "CoAuditz",
   // ponytail: single source of truth — override via NEXT_PUBLIC_SITE_URL / NEXT_PUBLIC_API_URL or update here when domain is purchased
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://mash.ai").replace(/\/+$/, ""),
-  apiUrl: (process.env.NEXT_PUBLIC_API_URL || "https://api.mash.ai").replace(/\/+$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://coauditz.ai").replace(/\/+$/, ""),
+  apiUrl: (process.env.NEXT_PUBLIC_API_URL || "https://api.coauditz.ai").replace(/\/+$/, ""),
   tagline: "The autonomous AI agent for Chartered Accountants, CPAs & Auditors.",
   subhead: "Execute statutory audits, Form 3CD tax checks, GSTR-2B reconciliations, and forensic testing across Excel workbooks, bank PDFs, and ERP dumps. Raw files never leave your computer.",
   version: "0.1.0",
-  releaseDate: "November 29, 2026",
+  releaseDate: "December 3, 2026",
   installer: {
-    fileName: "Mash-Setup-0.1.0.exe",
-    downloadPath: "https://github.com/mahwa5531-coder/mash-website/releases/download/v0.1.0/Mash-Setup-0.1.0.exe",
-    sizeBytes: 235875822,
-    sizeDisplay: "224.95 MB",
-    sha256: "800E0DC3E741FBBCACF12F05023EB8676DD0E041075F064A1B17B5CB9E87CAF8",
+    fileName: "CoAuditz-Setup-0.1.0.exe",
+    downloadPath: "https://github.com/mahwa5531-coder/mash-website/releases/download/v0.1.0/CoAuditz-Setup-0.1.0.exe",
+    sizeBytes: 234987413,
+    sizeDisplay: "224.10 MB",
+    sha256: "79826EBEC99DEF3529F233F8E31702FB6E963968AA570C93F41F0752560E8ABF",
     platform: "Windows 10 / 11 (64-bit)"
   },
   links: {
@@ -54,8 +54,8 @@ export const SITE_CONFIG: SiteConfig = {
   },
   // ponytail: single source of truth before domain purchase — replace these 3 lines when your domain is live
   contact: {
-    supportEmail: "support@mash.ai",
-    privacyEmail: "privacy@mash.ai",
-    legalEmail: "legal@mash.ai",
+    supportEmail: "support@coauditz.ai",
+    privacyEmail: "privacy@coauditz.ai",
+    legalEmail: "legal@coauditz.ai",
   }
 };

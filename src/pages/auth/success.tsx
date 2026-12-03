@@ -76,7 +76,7 @@ export default function AuthSuccessPage() {
   }, [router.query.loopback_port]);
 
   const executeHandoff = React.useCallback((code: string) => {
-    // 1. Background loopback (no-cors): silently unlocks Mash even if user clicks Cancel on browser popup
+    // 1. Background loopback (no-cors): silently unlocks CoAuditz even if user clicks Cancel on browser popup
     const port = loopbackPort || 8000;
     try {
       fetch(`http://127.0.0.1:${port}/api/auth/callback?code=${encodeURIComponent(code)}`, {
@@ -86,7 +86,7 @@ export default function AuthSuccessPage() {
       // Loopback inactive when desktop app is closed
     }
 
-    // 2. Foreground OS protocol: triggers "Open Mash?" / "Cancel" to bring Mash window to front
+    // 2. Foreground OS protocol: triggers "Open CoAuditz?" / "Cancel" to bring CoAuditz window to front
     const protocolUrl = `mash://auth/callback?code=${encodeURIComponent(code)}`;
     try {
       window.location.href = protocolUrl;
@@ -128,7 +128,7 @@ export default function AuthSuccessPage() {
           setAuthError("Sign-in link expired or already used. Please try again.");
         });
     } else {
-      setAuthError("Missing sign-in session. Please return to Mash or open Pricing to sign in.");
+      setAuthError("Missing sign-in session. Please return to CoAuditz or open Pricing to sign in.");
     }
 
     return () => {
@@ -154,14 +154,14 @@ export default function AuthSuccessPage() {
         <title>{`Authentication Successful · ${SITE_CONFIG.name}`}</title>
         <meta
           name="description"
-          content="You have successfully authenticated with Mash. Redirecting to desktop application."
+          content="You have successfully authenticated with CoAuditz. Redirecting to desktop application."
         />
         <meta name="robots" content="noindex, nofollow" />
       </Head>
 
       <div className="min-h-screen bg-white text-slate-900 flex flex-col items-center justify-center p-6 text-center select-none font-sans">
         <main className="max-w-xl w-full flex flex-col items-center">
-          {/* Brand Lockup: Celtic Rosette Logo + "Mash" */}
+          {/* Brand Lockup: Celtic Rosette Logo + "CoAuditz" */}
           <div className="flex items-center gap-3.5 mb-6">
             <div className="w-10 h-10 flex items-center justify-center">
               <img

@@ -30,11 +30,11 @@ export default function PricingPage() {
 
   const faqs = [
     {
-      q: "Why does Mash have a strict No-Refund policy?",
-      a: "Because Mash Pro unlocks immediate commercial license entitlements and allocates cloud reasoning capacity the moment payment is confirmed, all sales (₹1,999) are final. We encourage you to test the full 64-bit Windows app on the Free Forever tier before upgrading.",
+      q: "Why does CoAuditz have a strict No-Refund policy?",
+      a: "Because CoAuditz Pro unlocks immediate commercial license entitlements and allocates cloud reasoning capacity the moment payment is confirmed, all sales (₹1,999) are final. We encourage you to test the full 64-bit Windows app on the Free Forever tier before upgrading.",
     },
     {
-      q: "Does Mash auto-renew or charge my UPI/card next month?",
+      q: "Does CoAuditz auto-renew or charge my UPI/card next month?",
       a: "No. Pro is a non-recurring 30-day pass with zero auto-debit mandates or cancellation traps. When 30 days end, your account naturally returns to the Free tier. You only pay again manually when you need another 30-day pass—and early renewals stack onto your remaining days.",
     },
     {
@@ -57,11 +57,11 @@ export default function PricingPage() {
         <title>{`Pricing & Plans — ${SITE_CONFIG.name} for CAs, CPAs & Auditors`}</title>
         <meta
           name="description"
-          content="Simple, transparent pricing for Mash. Free plan for individual practitioners. Pro plan at ₹1,999/month for practicing CA firms and CPAs."
+          content="Simple, transparent pricing for CoAuditz. Free plan for individual practitioners. Pro plan at ₹1,999/month for practicing CA firms and CPAs."
         />
         <link rel="canonical" href={`${SITE_CONFIG.url}/pricing/`} />
-        <meta property="og:title" content="Mash Pricing — Free vs Pro Commercial License for Audit Firms" />
-        <meta property="og:description" content="Simple, transparent pricing for Mash. Free plan and Pro at ₹1,999/month flat fee." />
+        <meta property="og:title" content="CoAuditz Pricing — Free vs Pro Commercial License for Audit Firms" />
+        <meta property="og:description" content="Simple, transparent pricing for CoAuditz. Free plan and Pro at ₹1,999/month flat fee." />
         <meta property="og:url" content={`${SITE_CONFIG.url}/pricing/`} />
       </Head>
 
