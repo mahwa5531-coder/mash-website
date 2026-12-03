@@ -40,9 +40,9 @@ export const SITE_CONFIG: SiteConfig = {
   installer: {
     fileName: "CoAuditz-Setup-0.1.0.exe",
     downloadPath: "https://github.com/mahwa5531-coder/mash-website/releases/download/v0.1.0/CoAuditz-Setup-0.1.0.exe",
-    sizeBytes: 235030366,
-    sizeDisplay: "224.14 MB",
-    sha256: "08C744CFB36B17F425D5BB71511A9DA89AB9AF9C9D4B879FD69C8D5A7ED46823",
+    sizeBytes: 235089853,
+    sizeDisplay: "224.20 MB",
+    sha256: "E1B15A69B984EF2FF2AF5C9EBF7A1A7260958DE3C56D04AD171835250997D68D",
     platform: "Windows 10 / 11 (64-bit)"
   },
   links: {
