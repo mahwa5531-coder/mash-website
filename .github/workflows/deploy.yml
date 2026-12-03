@@ -30,14 +30,18 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Verify Production Build & Web Checkout E2E
+        env:
+          NEXT_PUBLIC_CUSTOM_DOMAIN: "true"
+        run: |
+          npm run build
+          node scripts/verify-web-checkout-e2e.js
+
       - name: Build Next.js Static Export
         env:
           NEXT_PUBLIC_SITE_URL: https://mahwa5531-coder.github.io/mash-website
           NEXT_PUBLIC_API_URL: https://129-225-126-138.sslip.io
         run: npm run build
-
-      - name: Run Web Checkout & Auth E2E
-        run: node scripts/verify-web-checkout-e2e.js
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
