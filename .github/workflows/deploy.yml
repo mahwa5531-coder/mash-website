@@ -36,6 +36,9 @@ jobs:
           NEXT_PUBLIC_API_URL: https://129-225-126-138.sslip.io
         run: npm run build
 
+      - name: Run Web Checkout & Auth E2E
+        run: node scripts/verify-web-checkout-e2e.js
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
