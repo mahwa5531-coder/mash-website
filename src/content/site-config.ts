@@ -33,7 +33,7 @@ export const SITE_CONFIG: SiteConfig = {
   // ponytail: single source of truth — override via NEXT_PUBLIC_SITE_URL / NEXT_PUBLIC_API_URL or update here when domain is purchased
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://coauditz.ai").replace(/\/+$/, ""),
   apiUrl: (process.env.NEXT_PUBLIC_API_URL || "https://api.coauditz.ai").replace(/\/+$/, ""),
-  tagline: "The autonomous AI agent for Chartered Accountants, CPAs & Auditors.",
+  tagline: "Local-First AI Audit Agent for CAs, CPAs & Statutory Auditors",
   subhead: "Execute statutory audits, Form 3CD tax checks, GSTR-2B reconciliations, and forensic testing across Excel workbooks, bank PDFs, and ERP dumps. Raw files never leave your computer.",
   version: "0.1.0",
   releaseDate: "December 3, 2026",

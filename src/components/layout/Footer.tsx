@@ -26,7 +26,7 @@ export function Footer() {
           <div className="space-y-3 md:col-span-2 max-w-sm">
             <BrandLockup size="sm" />
             <p className="text-xs text-slate-500 leading-relaxed">
-              Autonomous financial verification and spreadsheet auditing on local Windows hardware.
+              Local-first AI audit software for Chartered Accountants and CPAs—automating 100% ledger vouching, GSTR-2B &amp; Form 3CD checks, CARO 2020 scrutiny, and SA 230 Excel working papers on Windows with zero cloud file storage.
             </p>
           </div>
 
