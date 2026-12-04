@@ -2,17 +2,8 @@ import * as React from "react";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { 
-  Check, 
-  Download, 
-  Sparkles, 
-  ArrowRight, 
-  Zap, 
-  Building2, 
-  FileSpreadsheet 
-} from "lucide-react";
+import { Check, Download, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { SITE_CONFIG } from "@/content/site-config";
 import { getWebSession, startGoogleSignIn } from "@/lib/utils";
@@ -68,191 +59,153 @@ export default function PricingPage() {
       <main className="pt-28 pb-20 md:pt-36 md:pb-28 bg-[#FAF9F6]">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           {/* Header */}
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <Badge variant="secondary" className="mb-3 text-[11px] font-mono uppercase tracking-wider font-semibold">
-              PRICING &amp; PLANS
-            </Badge>
+          <div className="text-center max-w-2xl mx-auto mb-14">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 mb-4 font-sans">
-              Simple, transparent plans <br className="hidden sm:inline" />
-              for your practice.
+              Simple, transparent pricing.
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-sans">
-              All core spreadsheet auditing tools are included on Windows with local-first file isolation. Choose the plan matching your practice workload.
+              Start free on Windows with local-first file isolation. Upgrade to a non-recurring 30-day Pro pass only when your audit practice needs higher capacity.
             </p>
           </div>
 
           {/* 2 Plans Side-by-Side */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch max-w-4xl mx-auto">
             {/* Plan 1: Free */}
-            <Card className="rounded-2xl border-slate-200/90 bg-white p-8 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow">
+            <Card className="rounded-2xl border border-slate-200/90 bg-white p-8 shadow-2xs flex flex-col justify-between">
               <div>
-                <CardHeader className="p-0 mb-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <CardTitle className="text-2xl font-bold text-slate-900 font-sans flex items-center gap-2">
-                      <FileSpreadsheet className="h-5 w-5 text-slate-600" />
-                      <span>Free</span>
-                    </CardTitle>
-                    <Badge variant="outline" className="font-mono text-xs text-slate-600 bg-slate-50">
-                      Free Forever
-                    </Badge>
-                  </div>
+                <CardHeader className="p-0 mb-5">
+                  <CardTitle className="text-xl font-semibold text-slate-900 font-sans mb-1.5">
+                    Free
+                  </CardTitle>
                   <CardDescription className="text-xs text-slate-600 leading-relaxed font-sans">
-                    Essential desktop audit workbench for individual practitioners, accountants, and everyday reconciliation.
+                    For individual practitioners evaluating LedgerVouch on everyday reconciliations.
                   </CardDescription>
                 </CardHeader>
 
-                <div className="flex items-baseline gap-1.5 my-6">
-                  <span className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight font-sans">₹0</span>
+                <div className="flex items-baseline gap-1.5 pb-6 border-b border-slate-100">
+                  <span className="text-4xl font-bold text-slate-900 tracking-tight font-sans">₹0</span>
                   <span className="text-xs text-slate-500 font-medium">/ forever</span>
                 </div>
 
-                <div className="space-y-3.5 pt-6 border-t border-slate-100 text-xs text-slate-700 font-sans">
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Full Windows desktop application (64-bit)</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Standard daily audit workload capacity</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Standard financial reasoning intelligence</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>All audit tools fully enabled (debit/credit balancing, voucher checks)</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Side-by-side dual-pane spreadsheet canvas</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span className="font-semibold text-slate-900">Local-first file isolation · Raw workbooks stay on your PC</span>
-                  </div>
-                </div>
+                <ul className="space-y-3 pt-6 text-xs text-slate-700 font-sans">
+                  <li className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
+                    <span>64-bit Windows desktop workbench</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
+                    <span>Standard daily audit &amp; voucher quota</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
+                    <span>Dual-pane AI chat + live Excel &amp; Markdown viewer</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
+                    <span>GSTR-2B, debit/credit &amp; voucher balancing checks</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
+                    <span>Local-first isolation · Raw workbooks stay on your PC</span>
+                  </li>
+                </ul>
               </div>
 
               <CardFooter className="p-0 mt-8 pt-6 border-t border-slate-100 flex flex-col gap-2">
                 <a href={SITE_CONFIG.installer.downloadPath} download className="w-full">
-                  <Button variant="secondary" className="w-full gap-2 text-xs font-semibold h-12 border-slate-200 hover:bg-slate-100">
+                  <Button variant="secondary" className="w-full gap-2 text-xs font-semibold h-11 border-slate-200 hover:bg-slate-100">
                     <Download className="h-4 w-4" />
-                    <span>Download Free for Windows</span>
+                    <span>Download for Windows</span>
                   </Button>
                 </a>
-                <span className="text-center text-[10px] text-slate-400 font-mono">
+                <span className="text-center text-[11px] text-slate-400">
                   No credit card required · Instant setup
                 </span>
               </CardFooter>
             </Card>
 
             {/* Plan 2: Pro */}
-            <Card className="relative rounded-2xl border-2 border-slate-900 bg-white p-8 shadow-xl flex flex-col justify-between hover:shadow-2xl transition-shadow">
-              <div className="absolute -top-3.5 right-6">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-4 py-1 text-[10px] font-semibold text-white tracking-wide shadow-md uppercase">
-                  <Sparkles className="h-3 w-3 text-amber-400" />
-                  Recommended for Audit Practices
+            <Card className="relative rounded-2xl border-2 border-slate-900 bg-white p-8 shadow-sm flex flex-col justify-between">
+              <div className="absolute -top-3 right-6">
+                <span className="inline-flex items-center rounded-full bg-slate-900 px-3 py-0.5 text-[11px] font-medium text-white">
+                  Recommended
                 </span>
               </div>
 
               <div>
-                <CardHeader className="p-0 mb-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <CardTitle className="text-2xl font-bold text-slate-900 font-sans flex items-center gap-2">
-                      <Building2 className="h-5 w-5 text-slate-900" />
-                      <span>Pro</span>
-                    </CardTitle>
-                    <Badge variant="secondary" className="font-mono text-xs text-emerald-700 bg-emerald-50 border border-emerald-200/80 font-medium">
-                      Commercial Practice License
-                    </Badge>
-                  </div>
+                <CardHeader className="p-0 mb-5">
+                  <CardTitle className="text-xl font-semibold text-slate-900 font-sans mb-1.5">
+                    Pro
+                  </CardTitle>
                   <CardDescription className="text-xs text-slate-600 leading-relaxed font-sans">
-                    For practicing Chartered Accountants, CPAs, and audit partnerships handling continuous client engagements.
+                    For practicing Chartered Accountants, CPAs, and audit teams handling client engagements.
                   </CardDescription>
                 </CardHeader>
 
-                <div className="my-6">
+                <div className="pb-6 border-b border-slate-100">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight font-sans">
+                    <span className="text-4xl font-bold text-slate-900 tracking-tight font-sans">
                       ₹1,999
                     </span>
                     <span className="text-xs text-slate-500 font-medium">
-                      / month
+                      / 30 days
                     </span>
                   </div>
-                  <div className="text-[11px] font-semibold text-emerald-700 mt-1">
-                    Flat software license fee · Zero hidden charges
-                  </div>
-                  <div className="text-[11px] text-slate-500 mt-0.5 font-medium">
-                    Billed monthly · Renew whenever needed
-                  </div>
+                  <p className="text-[11px] text-slate-500 mt-1.5">
+                    30-day non-recurring pass · No auto-debit
+                  </p>
                 </div>
 
-                <div className="space-y-3.5 pt-6 border-t border-slate-100 text-xs text-slate-700 font-sans">
-                  <div className="flex items-start gap-2.5 font-semibold text-slate-900">
-                    <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                <ul className="space-y-3 pt-6 text-xs text-slate-700 font-sans">
+                  <li className="flex items-start gap-2.5 font-medium text-slate-900">
+                    <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
                     <span>Everything in Free, plus:</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span className="font-semibold text-slate-900">Unlimited audit sessions for active professional practice</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Access to frontier financial reasoning models</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Priority processing queue during peak tax &amp; audit filing deadlines</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Multi-sheet cross-workbook batch reconciliations across massive ledgers</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Full commercial firm license for fee-earning audit engagements</span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Priority billing &amp; technical email support</span>
-                  </div>
-                </div>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
+                    <span>High-capacity 5-hour &amp; weekly practice quota</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
+                    <span>Full CARO 2020, Form 3CD &amp; Section 43B(h) workflows</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
+                    <span>SA 230 working papers with live Excel formulas (=SUM, =XLOOKUP)</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
+                    <span>Commercial firm license · Use across your office &amp; home PC</span>
+                  </li>
+                </ul>
               </div>
 
               <CardFooter className="p-0 mt-8 pt-6 border-t border-slate-100 flex flex-col gap-2">
                 <Button
                   type="button"
                   onClick={handleUpgradePro}
-                  className="w-full gap-2 text-xs font-semibold h-12 bg-slate-900 hover:bg-slate-800 text-white shadow-md cursor-pointer"
+                  className="w-full gap-2 text-xs font-semibold h-11 bg-slate-900 hover:bg-slate-800 text-white cursor-pointer"
                 >
-                  <Zap className="h-4 w-4 text-amber-400" />
                   <span>Upgrade to Pro</span>
                   <ArrowRight className="h-4 w-4 text-slate-400" />
                 </Button>
+                <span className="text-center text-[11px] text-slate-400">
+                  UPI, Cards &amp; NetBanking via Razorpay · Instant unlock
+                </span>
               </CardFooter>
             </Card>
           </div>
 
           {/* Pricing & Billing FAQ */}
           <section className="mt-20 max-w-3xl mx-auto">
-            <div className="text-center mb-10">
-              <Badge variant="secondary" className="mb-3 text-[11px] font-mono uppercase tracking-wider font-semibold">
-                COMMON QUESTIONS
-              </Badge>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 font-sans">
-                Billing, licensing &amp; confidentiality
-              </h2>
-            </div>
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 font-sans mb-8">
+              Frequently asked questions
+            </h2>
 
-            <div className="space-y-4">
+            <div className="divide-y divide-slate-200/80 border-t border-b border-slate-200/80">
               {faqs.map((item) => (
-                <div
-                  key={item.q}
-                  className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-2xs"
-                >
-                  <h3 className="text-sm font-bold text-slate-900 font-sans mb-2">
+                <div key={item.q} className="py-5">
+                  <h3 className="text-sm font-semibold text-slate-900 font-sans mb-1.5">
                     {item.q}
                   </h3>
                   <p className="text-xs text-slate-600 leading-relaxed font-sans">
@@ -262,7 +215,7 @@ export default function PricingPage() {
               ))}
             </div>
 
-            <div className="mt-8 text-center text-xs text-slate-500 font-sans">
+            <div className="mt-8 text-xs text-slate-500 font-sans">
               Full details in our{" "}
               <Link href="/policies" className="font-medium text-slate-900 underline hover:text-slate-700">
                 Cancellation &amp; Refund Policy
