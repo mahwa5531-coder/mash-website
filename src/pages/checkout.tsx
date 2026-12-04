@@ -419,16 +419,16 @@ export default function CheckoutPage() {
               <div className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                 <span className="font-medium text-slate-900">
-                  Unlimited audit sessions for active practice
+                  High-capacity usage for active client engagements
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>Access to frontier financial reasoning models</span>
+                <span>Full CARO 2020, Form 3CD &amp; GSTR-2B audit workflows</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>Multi-sheet cross-workbook reconciliations &amp; report generation</span>
+                <span>SA 230 Excel exports with live formulas (=SUM, =XLOOKUP)</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -436,7 +436,7 @@ export default function CheckoutPage() {
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>Full commercial license for fee-earning firm engagements</span>
+                <span>Commercial license for fee-earning firm engagements</span>
               </div>
             </div>
 
@@ -466,6 +466,18 @@ export default function CheckoutPage() {
                   </p>
                 </div>
               )}
+
+              <p className="mt-3 text-center text-[11px] text-slate-400 leading-relaxed">
+                By continuing, you agree to our{" "}
+                <Link href="/terms" className="underline hover:text-slate-600">
+                  Terms of Use
+                </Link>{" "}
+                and{" "}
+                <Link href="/policies" className="underline hover:text-slate-600">
+                  Cancellation &amp; Refund Policy
+                </Link>
+                .
+              </p>
             </div>
 
             {/* Subtle Trust Footer */}
