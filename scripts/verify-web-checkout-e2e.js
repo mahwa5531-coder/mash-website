@@ -170,13 +170,13 @@ async function main() {
       assert.strictEqual(resp.status(), 200, `Route ${r} failed`);
       if (r === "/") {
         const brandOk = await page.evaluate(() => {
-          const mark = document.querySelector('img[alt="CoAuditz Brand Mark"]');
-          const wm = document.querySelector('img[alt="CoAuditz"]');
+          const mark = document.querySelector('img[alt="LedgerVouch Brand Mark"]');
+          const wm = document.querySelector('img[alt="LedgerVouch"]');
           return Boolean(mark && mark.complete && mark.naturalWidth > 0 && wm && wm.complete && wm.naturalWidth > 0);
         });
-        assert(brandOk, "CoAuditz knot or wordmark SVG failed to load on /");
+        assert(brandOk, "LedgerVouch knot or wordmark SVG failed to load on /");
         const title = await page.title();
-        assert(title.includes("CoAuditz"), `Unexpected title on /: ${title}`);
+        assert(title.includes("LedgerVouch"), `Unexpected title on /: ${title}`);
       }
     }
 
