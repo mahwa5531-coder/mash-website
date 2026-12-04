@@ -12,7 +12,7 @@ export default function Document() {
     "description": SITE_CONFIG.subhead,
     "softwareVersion": SITE_CONFIG.version,
     "downloadUrl": SITE_CONFIG.installer.downloadPath,
-    "screenshot": `${SITE_CONFIG.url}/screenshots/mash_real_llm_hero_dual_pane_top_light.png`,
+    "screenshot": `${SITE_CONFIG.url}/screenshots/ledgervouch_hero_dual_pane.png`,
     "fileSize": `${SITE_CONFIG.installer.sizeBytes} B`,
     "offers": {
       "@type": "AggregateOffer",

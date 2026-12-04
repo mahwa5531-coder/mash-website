@@ -30,9 +30,9 @@ export default function UseCasesPage() {
         "Auditing enterprise financial statements under Companies Act / CARO 2020 or US GAAP requires substantive testing across tens of thousands of vouchers. Statistical 5% sampling leaves material misstatements, unrecorded liabilities, and inventory cut-off discrepancies undetected.",
       solution:
         "LedgerVouch ingests multi-tab ledgers, trial balances, and fixed asset registers locally. The autonomous agent executes 100% voucher substantive testing, verifies debit/credit integrity, validates CARO 2020 clause disclosures, and flags year-end cut-off anomalies side-by-side on your screen.",
-      screenshot: "/screenshots/excel_pw_light_maximized_sheet3.png",
-      alt: "Maximized general ledger voucher testing showing verified, matched, and flagged transaction badges",
-      activeFile: "Audit_Workpapers / general_ledger_substantive_testing.xlsx",
+      screenshot: "/screenshots/ledgervouch_usecase_caro.png",
+      alt: "CARO 2020 21-clause statutory scrutiny schedule showing compliant and disclosed audit checks",
+      activeFile: "Audit_Deliverables / CARO_2020_Schedule.xlsx",
       metrics: [
         "100% substantive voucher coverage (zero sample-guessing)",
         "CARO 2020 & Schedule III disclosure checks",
@@ -50,9 +50,9 @@ export default function UseCasesPage() {
         "Tax audits demand meticulous clause-by-clause documentation under Form 3CD—including Section 43B(h) micro & small enterprise 45-day payment rules, TDS defaults (Section 40(a)(ia)), and cross-reconciling GSTR-2B purchase registers against accounting books to prevent inadmissible input tax credit (ITC).",
       solution:
         "LedgerVouch parses purchase registers, vendor MSME certificates, bank payment debits, and GSTR-2B data files side-by-side. The agent flags overdue MSME payables subject to interest disallowance, matches invoice-level GST ITC, and produces structured clause schedules for tax audit reports.",
-      screenshot: "/screenshots/mash_real_llm_hero_dual_pane_top_light.png",
+      screenshot: "/screenshots/ledgervouch_usecase_form3cd.png",
       alt: "LedgerVouch dual-pane split verifying purchase registers against GSTR-2B and Form 3CD schedules",
-      activeFile: "Tax_Audit / form_3cd_clause_testing.xlsx",
+      activeFile: "Audit_Deliverables / Form_3CD_GSTR2B_Reconciliation.xlsx",
       metrics: [
         "Section 43B(h) MSME 45-day payment tracking & disallowance computation",
         "GSTR-2B vs. Books 100% invoice-level ITC matching",
@@ -70,9 +70,9 @@ export default function UseCasesPage() {
         "Forensic audits, internal investigations, and NPA reviews require detecting deliberate evasion techniques—such as splitting invoices just below partner approval thresholds (e.g., ₹49,999 or $10,000), round-tripping transactions between related parties, or fake invoice runs.",
       solution:
         "LedgerVouch runs first- and second-digit Benford's Law distribution analysis across the entire ledger population. It flags clustered payments just beneath statutory or internal approval thresholds, highlights identical amounts paid to multiple vendor accounts, and isolates anomalous weekend or off-hour postings.",
-      screenshot: "/screenshots/mash_single_pane_chat_thought_expanded_light.png",
-      alt: "Forensic deduction checkpoints showing Benford's law anomaly detection",
-      activeFile: "Forensic_Audit / benfords_law_threshold_evasion.log",
+      screenshot: "/screenshots/ledgervouch_usecase_benford.png",
+      alt: "Forensic Benford's law first-digit anomaly distribution and split invoice detection",
+      activeFile: "Audit_Deliverables / Benford_Forensic_Analysis.xlsx",
       metrics: [
         "First-digit & second-digit Benford's Law distribution checks",
         "Split billing detection below authorization limits",
@@ -90,9 +90,9 @@ export default function UseCasesPage() {
         "Under Standard on Auditing (SA) 230 and PCAOB documentation rules, auditors must preserve the record of procedures performed, evidence obtained, and conclusions reached. Static AI outputs or copied numbers cannot be verified by signing audit partners or peer reviewers.",
       solution:
         "LedgerVouch compiles transparent audit documentation. Every finding is accompanied by a step-by-step reasoning trail citing exact voucher numbers and workbook coordinates. Final deliverable workpapers render as executive markdown audit memos and export as native .xlsx files containing live, dynamic Excel formulas (=SUM, =AVERAGE, =XLOOKUP) for immediate client presentation.",
-      screenshot: "/screenshots/mash_real_dual_pane_markdown_memo_light.png",
-      alt: "Dual-pane interface displaying autonomous agent beside rendered CARO 2020 audit memorandum markdown working paper",
-      activeFile: "Audit_Workpapers / CARO_2020_Audit_Memorandum.md",
+      screenshot: "/screenshots/ledgervouch_usecase_workpapers.png",
+      alt: "Dual-pane interface displaying SA 230 Trial Balance Lead Schedule with audit adjustments and sign-off status",
+      activeFile: "Audit_Deliverables / SA230_Lead_Schedule_FY26.xlsx",
       metrics: [
         "SA 230 / PCAOB compliant audit documentation trail",
         "Native .xlsx workpaper exports with live dynamic formulas",
