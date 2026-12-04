@@ -24,7 +24,7 @@ async function verifyProductionSite() {
   });
 
   const routesToTest = [
-    { route: "/", expectedTitle: "Mash" },
+    { route: "/", expectedTitle: "LedgerVouch" },
     { route: "/pricing", expectedTitle: "Pricing" },
     { route: "/use-cases", expectedTitle: "Use Cases" },
     { route: "/download", expectedTitle: "Download" },

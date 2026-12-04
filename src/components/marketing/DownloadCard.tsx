@@ -24,7 +24,7 @@ export function DownloadCard() {
             </h2>
 
             <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed font-sans">
-              Download CoAuditz for Windows to scan ledgers, execute tax &amp; statutory checks, and generate verified working papers directly on your PC.
+              Download LedgerVouch for Windows to scan ledgers, execute tax &amp; statutory checks, and generate verified working papers directly on your PC.
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">

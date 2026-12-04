@@ -29,7 +29,7 @@ export interface SiteConfig {
 }
 
 export const SITE_CONFIG: SiteConfig = {
-  name: "CoAuditz",
+  name: "LedgerVouch",
   // ponytail: single source of truth — override via NEXT_PUBLIC_SITE_URL / NEXT_PUBLIC_API_URL or update here when domain is purchased
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://coauditz.ai").replace(/\/+$/, ""),
   apiUrl: (process.env.NEXT_PUBLIC_API_URL || "https://api.coauditz.ai").replace(/\/+$/, ""),
@@ -38,11 +38,11 @@ export const SITE_CONFIG: SiteConfig = {
   version: "0.1.0",
   releaseDate: "December 3, 2026",
   installer: {
-    fileName: "CoAuditz-Setup-0.1.0.exe",
-    downloadPath: "https://github.com/mahwa5531-coder/mash-website/releases/download/v0.1.0/CoAuditz-Setup-0.1.0.exe",
-    sizeBytes: 234962969,
-    sizeDisplay: "224.08 MB",
-    sha256: "EFBAB36AD8D744B5E893199E3017D6938061CC273149812A59A923DFB3DD78B7",
+    fileName: "LedgerVouch-Setup-0.1.0.exe",
+    downloadPath: "https://github.com/mahwa5531-coder/mash-website/releases/download/v0.1.0/LedgerVouch-Setup-0.1.0.exe",
+    sizeBytes: 235432055,
+    sizeDisplay: "224.53 MB",
+    sha256: "F47D4318E6AEC13D2982801E6D23F415C2FC535A907CFC58E54AA9BE4F389386",
     platform: "Windows 10 / 11 (64-bit)"
   },
   links: {

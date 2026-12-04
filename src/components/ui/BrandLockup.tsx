@@ -19,7 +19,7 @@ export function BrandLockup({
   const iconSize = size === "sm" ? 24 : size === "lg" ? 36 : 28;
   const wordmarkHeight = size === "sm" ? 21 : size === "lg" ? 31 : 24;
   const wordmarkSrc = assetPath(
-    variant === "dark" ? "/coauditz-wordmark-dark.svg" : "/coauditz-wordmark.svg"
+    variant === "dark" ? "/ledgervouch-wordmark-dark.svg" : "/ledgervouch-wordmark.svg"
   );
 
   const content = (
@@ -36,7 +36,7 @@ export function BrandLockup({
       />
       <img
         src={wordmarkSrc}
-        alt="CoAuditz"
+        alt="LedgerVouch"
         height={wordmarkHeight}
         style={{ height: `${wordmarkHeight}px`, width: "auto" }}
         className="shrink-0 select-none object-contain"

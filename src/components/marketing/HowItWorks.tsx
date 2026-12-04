@@ -35,7 +35,7 @@ export function HowItWorks() {
             AUTONOMOUS AGENT WORKFLOW
           </Badge>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-2 mb-3 font-sans">
-            How the CoAuditz agent automates your audit practice.
+            How the LedgerVouch agent automates your audit practice.
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed font-sans">
             From local financial file ingestion to verified deliverables, the agent executes full-scope audit routines autonomously.

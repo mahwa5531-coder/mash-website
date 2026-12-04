@@ -15,7 +15,7 @@ export function HeroSection() {
       icon: <Layers className="h-3.5 w-3.5" />,
       file: "Audit_Deliverables / statutory_audit_fy26.xlsx",
       src: "/screenshots/mash_real_llm_hero_dual_pane_top_light.png",
-      alt: "CoAuditz Dual-Pane Split: AI Chat beside Excel sheet verifying statutory audit table",
+      alt: "LedgerVouch Dual-Pane Split: AI Chat beside Excel sheet verifying statutory audit table",
     },
     {
       id: "ledger-testing",
@@ -47,7 +47,7 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden pt-24 pb-20 md:pt-32 md:pb-28 bg-[#FAF9F6]">
-      {/* Brand Ambient Atmosphere Aura: Echoes the CoAuditz logo's Indigo and Saffron spectrum (Sarvam AI / Indus inspired) */}
+      {/* Brand Ambient Atmosphere Aura: Echoes the LedgerVouch logo's Indigo and Saffron spectrum (Sarvam AI / Indus inspired) */}
       <div 
         aria-hidden="true" 
         className="pointer-events-none absolute inset-x-0 -top-24 sm:-top-32 h-[550px] sm:h-[620px] overflow-hidden -z-10 blur-3xl opacity-35 select-none animate-ambient-breathe"

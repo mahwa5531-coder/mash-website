@@ -20,7 +20,7 @@ export default function CheckoutSuccessPage() {
   const paymentId = (query.pay_id as string) || "Confirmed";
   const amountPaid = (query.amount as string) || "₹1,999.00";
 
-  const protocolHref = `mash://payment/success?plan=pro&payment_id=${encodeURIComponent(paymentId)}`;
+  const protocolHref = `ledgervouch://payment/success?plan=pro&payment_id=${encodeURIComponent(paymentId)}`;
 
   const executeHandoff = React.useCallback(() => {
     triggerDesktopHandoff(protocolHref, "/api/license/refresh", {
@@ -52,7 +52,7 @@ export default function CheckoutSuccessPage() {
         <title>{`Payment Successful · ${SITE_CONFIG.name}`}</title>
         <meta
           name="description"
-          content="Your CoAuditz Pro subscription is active. Launch CoAuditz on Windows or download the installer."
+          content="Your LedgerVouch Pro subscription is active. Launch LedgerVouch on Windows or download the installer."
         />
         <meta name="robots" content="noindex, nofollow" />
       </Head>
@@ -74,7 +74,7 @@ export default function CheckoutSuccessPage() {
 
             {/* Reassurance Subtitle */}
             <p className="text-sm text-slate-600 font-sans leading-relaxed mb-6">
-              Your CoAuditz Pro subscription is now active. A confirmation receipt has been sent to{" "}
+              Your LedgerVouch Pro subscription is now active. A confirmation receipt has been sent to{" "}
               <span className="font-medium text-slate-900">{userEmail}</span>.
             </p>
 
@@ -82,7 +82,7 @@ export default function CheckoutSuccessPage() {
             <div className="bg-slate-50/80 rounded-xl border border-slate-200/60 p-4 mb-6 text-left space-y-2 text-xs font-sans">
               <div className="flex justify-between items-center text-slate-600">
                 <span>Plan</span>
-                <span className="font-semibold text-slate-900">CoAuditz Pro</span>
+                <span className="font-semibold text-slate-900">LedgerVouch Pro</span>
               </div>
               <div className="flex justify-between items-center text-slate-600">
                 <span>Amount Paid</span>
@@ -116,7 +116,7 @@ export default function CheckoutSuccessPage() {
 
             {/* Secondary Action for Web-First Buyers */}
             <div className="text-xs text-slate-500 pt-5 border-t border-slate-100">
-              <span>Don&apos;t have CoAuditz installed? </span>
+              <span>Don&apos;t have LedgerVouch installed? </span>
               <a
                 href={SITE_CONFIG.installer.downloadPath}
                 download

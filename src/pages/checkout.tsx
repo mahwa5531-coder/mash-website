@@ -213,7 +213,7 @@ export default function CheckoutPage() {
           amount: checkout.order.amount_paise,
           currency: checkout.order.currency || "INR",
           name: SITE_CONFIG.name,
-          description: "CoAuditz Pro — Monthly Practice License",
+          description: "LedgerVouch Pro — Monthly Practice License",
           prefill: {
             email: activeSession.email,
             name: activeSession.display_name || undefined,
@@ -324,10 +324,10 @@ export default function CheckoutPage() {
   return (
     <>
       <Head>
-        <title>{`Checkout · CoAuditz Pro · ${SITE_CONFIG.name}`}</title>
+        <title>{`Checkout · LedgerVouch Pro · ${SITE_CONFIG.name}`}</title>
         <meta
           name="description"
-          content="Subscribe to CoAuditz Pro for ₹1,999/month. Instant UPI and Card payment via Razorpay."
+          content="Subscribe to LedgerVouch Pro for ₹1,999/month. Instant UPI and Card payment via Razorpay."
         />
         <meta name="robots" content="noindex, nofollow" />
       </Head>
@@ -372,7 +372,7 @@ export default function CheckoutPage() {
             {/* Header: Plan & Price */}
             <div className="pb-6 border-b border-slate-100">
               <div className="flex items-center justify-between mb-1">
-                <h1 className="text-xl font-bold text-slate-900 tracking-tight">CoAuditz Pro</h1>
+                <h1 className="text-xl font-bold text-slate-900 tracking-tight">LedgerVouch Pro</h1>
                 <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
                   30-Day License
                 </span>
@@ -462,7 +462,7 @@ export default function CheckoutPage() {
                     <span>Continue with Google</span>
                   </Button>
                   <p className="text-center text-[11px] text-slate-400">
-                    Sign in with the Google account you use in the CoAuditz desktop app.
+                    Sign in with the Google account you use in the LedgerVouch desktop app.
                   </p>
                 </div>
               )}

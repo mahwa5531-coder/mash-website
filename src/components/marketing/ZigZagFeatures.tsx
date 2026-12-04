@@ -36,7 +36,7 @@ const ZIGZAG_ITEMS: ZigZagItem[] = [
     title: "Your financial data on the right. Your autonomous agent on the left.",
     subtitle: "Review flagged voucher lines, bank PDF feeds, and audit findings directly beside your sheet.",
     description:
-      "CoAuditz docks an autonomous audit agent directly beside your active Excel spreadsheet, bank statement PDF, or ERP dump. Prompt the agent to verify journal vouchers, cross-reference bank entries against ledgers, or investigate suspicious accounts while watching your workbook update live on your screen.",
+      "LedgerVouch docks an autonomous audit agent directly beside your active Excel spreadsheet, bank statement PDF, or ERP dump. Prompt the agent to verify journal vouchers, cross-reference bank entries against ledgers, or investigate suspicious accounts while watching your workbook update live on your screen.",
     proofPoints: [
       {
         icon: <Layers className="h-4 w-4 text-slate-800" />,
@@ -55,7 +55,7 @@ const ZIGZAG_ITEMS: ZigZagItem[] = [
       },
     ],
     screenshot: "/screenshots/mash_real_llm_hero_dual_pane_top_light.png",
-    alt: "CoAuditz dual-pane split workspace showing agent on left and Excel workbook with reconciliation table on right",
+    alt: "LedgerVouch dual-pane split workspace showing agent on left and Excel workbook with reconciliation table on right",
     activeFile: "Audit_Deliverables / mash_full_feature_audit.xlsx",
     windowBadge: "Live Audit Execution",
     reverseLayout: false,
@@ -66,7 +66,7 @@ const ZIGZAG_ITEMS: ZigZagItem[] = [
     title: "Audit 100% of transactions. Stop guessing with 5% sampling.",
     subtitle: "Scan every journal voucher across multi-tab workbooks, bank feeds, and ERP dumps in seconds.",
     description:
-      "Manual 5% sampling leaves material errors and fraud risks undetected. CoAuditz scans every transaction across multiple ledger tabs, bank feeds, and CSV dumps—checking debit/credit balancing, invoice matching, and Benford's Law anomaly checks in seconds.",
+      "Manual 5% sampling leaves material errors and fraud risks undetected. LedgerVouch scans every transaction across multiple ledger tabs, bank feeds, and CSV dumps—checking debit/credit balancing, invoice matching, and Benford's Law anomaly checks in seconds.",
     proofPoints: [
       {
         icon: <Scale className="h-4 w-4 text-slate-800" />,
@@ -96,7 +96,7 @@ const ZIGZAG_ITEMS: ZigZagItem[] = [
     title: "Every calculation cited. Ready for senior partner review.",
     subtitle: "Every calculation is backed by an auditable step-by-step reasoning trail.",
     description:
-      "Black-box AI is unacceptable in statutory audits. CoAuditz details every voucher checked, every formula verified, and every intermediate ledger step. Review partners can inspect the exact reasoning trail before signing off on working papers.",
+      "Black-box AI is unacceptable in statutory audits. LedgerVouch details every voucher checked, every formula verified, and every intermediate ledger step. Review partners can inspect the exact reasoning trail before signing off on working papers.",
     proofPoints: [
       {
         icon: <Brain className="h-4 w-4 text-slate-800" />,
@@ -182,7 +182,7 @@ export function ZigZagFeatures() {
               <div className="w-full lg:w-7/12">
                 <div className="relative group transition-transform duration-300 hover:scale-[1.01]">
                   <WindowMockup
-                    title={`CoAuditz — ${item.windowBadge}`}
+                    title={`LedgerVouch — ${item.windowBadge}`}
                     activeFile={item.activeFile}
                     badge={item.windowBadge}
                     src={item.screenshot}

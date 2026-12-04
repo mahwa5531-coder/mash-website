@@ -8,13 +8,13 @@ export interface MashBrandIconProps extends React.ImgHTMLAttributes<HTMLImageEle
 }
 
 /**
- * CoAuditz Celtic Rosette Knot Brand Icon (2A blue-violet gradient on light, crisp white on dark).
+ * LedgerVouch Celtic Rosette Knot Brand Icon (2A blue-violet gradient on light, crisp white on dark).
  */
 export function MashBrandIcon({
   size = 24,
   variant = "light",
   className = "",
-  alt = "CoAuditz Brand Mark",
+  alt = "LedgerVouch Brand Mark",
   ...props
 }: MashBrandIconProps) {
   const pixelSize = typeof size === "number" ? `${size}px` : size;

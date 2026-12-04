@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       name: "Commercial AI Inference Gateways (OpenRouter / Frontier Model APIs)",
       location: "Global / Cloud (TLS 1.3 Encrypted)",
       role: "Ephemeral In-Flight Prompt Evaluation & Token Metering",
-      dataResidency: "Zero Cloud File Storage by CoAuditz; Ephemeral API Transit",
+      dataResidency: "Zero Cloud File Storage by LedgerVouch; Ephemeral API Transit",
       training: "Commercial No-Training API Tiers",
       link: "https://openrouter.ai/privacy",
     },
@@ -47,14 +47,14 @@ export default function PrivacyPage() {
     {
       id: "personal-data-we-collect",
       title: "1. Personal Data We Collect",
-      content: `At CoAuditz, we adhere strictly to the principle of data minimization under the Digital Personal Data Protection Act, 2023 (DPDPA). We collect only the minimum personal information required to authenticate your software license and deliver computational agent services:
+      content: `At LedgerVouch, we adhere strictly to the principle of data minimization under the Digital Personal Data Protection Act, 2023 (DPDPA). We collect only the minimum personal information required to authenticate your software license and deliver computational agent services:
 
 (a) Account Information: When you register or sign in via Google OAuth, we receive your name, email address, profile identifier, and active subscription tier (Free or Pro).
 (b) Transaction & Billing Data: Subscription tier, payment order reference, Razorpay payment identifier, and transaction timestamps processed through our authorized payment gateway. We never collect or store credit card, debit card, or UPI credentials on our servers.
 (c) Usage Metadata & In-Flight Inference: We log aggregate token counts, model identifiers, and latency for rate-limiting and quota enforcement — never prompt text, completions, or spreadsheets. During active AI prompts, minimal cell context snippets extracted locally transit encrypted in-flight for reasoning.
 
 WHAT WE DO NOT COLLECT OR STORE:
-CoAuditz does NOT collect, upload, or store your raw client spreadsheets (.xlsx, .csv), complete general ledgers, banking login credentials, client tax documents, or company accounting databases on any cloud server.`,
+LedgerVouch does NOT collect, upload, or store your raw client spreadsheets (.xlsx, .csv), complete general ledgers, banking login credentials, client tax documents, or company accounting databases on any cloud server.`,
     },
     {
       id: "how-we-use-personal-data",
@@ -69,18 +69,18 @@ CoAuditz does NOT collect, upload, or store your raw client spreadsheets (.xlsx,
     {
       id: "local-first-architecture",
       title: "3. Local-First Architecture & Data Isolation Covenant",
-      content: `Unlike conventional cloud AI platforms that ingest, parse, and store entire files on remote servers, CoAuditz is engineered with a strict Local-First Data Isolation architecture:
+      content: `Unlike conventional cloud AI platforms that ingest, parse, and store entire files on remote servers, LedgerVouch is engineered with a strict Local-First Data Isolation architecture:
 
 1. Local File Confinement: 100% of your financial workbooks, formulas, local database tables, and file modifications remain stored exclusively on your local computer's physical drive and in system RAM.
 2. In-Flight Token Minimization: When you ask a question, the local engine extracts only the specific cell values or summary rows necessary to answer your prompt. Only these minimal extracted snippets—never the raw 50MB workbook—are transmitted in-flight over TLS 1.3 to compute the analytical answer.
-3. Ephemeral Cloud Transit: CoAuditz cloud servers act as a pass-through tunnel for metering and do not store prompts, completions, or workbooks in any database.
+3. Ephemeral Cloud Transit: LedgerVouch cloud servers act as a pass-through tunnel for metering and do not store prompts, completions, or workbooks in any database.
 4. ICAI & Fiduciary Responsibility: Keeping raw client files local helps practicing Chartered Accountants uphold client confidentiality under Clause (1) of Part I of the Second Schedule to the Chartered Accountants Act, 1949. Under the DPDP Act, 2023, your firm remains the Data Fiduciary and is responsible for client authorization and redacting sensitive identifiers where required before querying cloud AI models.`,
     },
     {
       id: "zero-training-guarantee",
       title: "4. AI Model Training & Data Retention Posture",
-      content: `COAUDITZ DOES NOT TRAIN MODELS ON YOUR DATA:
-CoAuditz does not collect, retain, or use your spreadsheets, prompts, cell snippets, or generated outputs to train, fine-tune, or improve any AI model.
+      content: `LEDGERVOUCH DOES NOT TRAIN MODELS ON YOUR DATA:
+LedgerVouch does not collect, retain, or use your spreadsheets, prompts, cell snippets, or generated outputs to train, fine-tune, or improve any AI model.
 
 Our cloud gateway stores only operational quota/token usage counters and routes inference strictly through commercial API endpoints configured with no-training and zero-data-retention policies where supported by the upstream provider.`,
     },
@@ -94,7 +94,7 @@ Our cloud gateway stores only operational quota/token usage counters and routes 
       title: "6. Data Retention & Deletion",
       content: `(a) Account & Usage Metadata: We retain your Google account identifier, subscription history, and aggregate token-usage records (not prompt content) for as long as your account remains active or as required for accounting and statutory compliance under Indian law.
 
-(b) Spreadsheets and Financial Content: Because raw spreadsheets and audit files are never uploaded to CoAuditz cloud servers, deleting the file on your local computer immediately purges all copies.
+(b) Spreadsheets and Financial Content: Because raw spreadsheets and audit files are never uploaded to LedgerVouch cloud servers, deleting the file on your local computer immediately purges all copies.
 
 (c) Account Erasure: You may request the permanent deletion of your account and identity record at any time by emailing ${SITE_CONFIG.contact.privacyEmail}. We will process your deletion request within thirty (30) days, subject to mandatory statutory tax retention requirements.`,
     },
@@ -102,7 +102,7 @@ Our cloud gateway stores only operational quota/token usage counters and routes 
       id: "security",
       title: "7. Security Safeguards (Windows DPAPI & TLS 1.3)",
       content: `We maintain industry-standard administrative, technical, and physical safeguards:
-(a) Encryption in Transit: All communications between the CoAuditz desktop application, our cloud gateway, and inference providers are encrypted using Transport Layer Security (TLS 1.3 / HTTPS).
+(a) Encryption in Transit: All communications between the LedgerVouch desktop application, our cloud gateway, and inference providers are encrypted using Transport Layer Security (TLS 1.3 / HTTPS).
 (b) Local Credential Vault (Windows DPAPI): Authentication tokens, refresh credentials, and user preferences are encrypted on your local hard drive using Windows Data Protection API (DPAPI). Your encryption key is cryptographically tied to your Windows user logon session.
 (c) Localhost Sandboxing: The local connector communicates with the desktop user interface over secure localhost loopback bindings, preventing unauthorized network access from other devices on your local network.`,
     },
@@ -121,7 +121,7 @@ To exercise any of these statutory rights, please contact our Grievance Officer 
     {
       id: "children",
       title: "9. Children's Privacy",
-      content: `CoAuditz is designed exclusively for commercial accounting, corporate finance, and statutory audit professionals. We do not knowingly solicit or collect personal information from individuals under the age of eighteen (18).`,
+      content: `LedgerVouch is designed exclusively for commercial accounting, corporate finance, and statutory audit professionals. We do not knowingly solicit or collect personal information from individuals under the age of eighteen (18).`,
     },
     {
       id: "grievance-officer",
@@ -129,7 +129,7 @@ To exercise any of these statutory rights, please contact our Grievance Officer 
       content: `In compliance with the Information Technology Act, 2000, the IT (Reasonable Security Practices and Procedures and Sensitive Personal Data or Information) Rules, 2011, and the Digital Personal Data Protection Act, 2023, the details of our designated Grievance Officer are set forth below:
 
 Grievance Officer: Legal & Compliance Directorate
-Entity: CoAuditz Technologies
+Entity: LedgerVouch Technologies
 Email: ${SITE_CONFIG.contact.privacyEmail}
 Subject Line: "Statutory Privacy Grievance"
 Location: India
@@ -144,11 +144,11 @@ We will acknowledge receipt of any privacy grievance within 24 hours and resolve
         <title>{`Privacy Policy — ${SITE_CONFIG.name}`}</title>
         <meta
           name="description"
-          content="Official Privacy Policy and Data Isolation Covenant for CoAuditz desktop AI workbench."
+          content="Official Privacy Policy and Data Isolation Covenant for LedgerVouch desktop AI workbench."
         />
         <link rel="canonical" href={`${SITE_CONFIG.url}/privacy/`} />
-        <meta property="og:title" content="Privacy Policy — CoAuditz" />
-        <meta property="og:description" content="Official Privacy Policy for CoAuditz desktop AI workbench." />
+        <meta property="og:title" content="Privacy Policy — LedgerVouch" />
+        <meta property="og:description" content="Official Privacy Policy for LedgerVouch desktop AI workbench." />
         <meta property="og:url" content={`${SITE_CONFIG.url}/privacy/`} />
       </Head>
 
@@ -195,7 +195,7 @@ We will acknowledge receipt of any privacy grievance within 24 hours and resolve
               </div>
               <h3 className="text-xs font-bold text-slate-900 font-sans">No-Training API Routing</h3>
               <p className="text-[11px] text-slate-500 leading-relaxed font-sans">
-                Prompts are never saved by CoAuditz servers and are routed via non-training commercial API tiers.
+                Prompts are never saved by LedgerVouch servers and are routed via non-training commercial API tiers.
               </p>
             </div>
 
