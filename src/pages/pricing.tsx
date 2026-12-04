@@ -90,23 +90,23 @@ export default function PricingPage() {
                 <ul className="space-y-3 pt-6 text-xs text-slate-700 font-sans">
                   <li className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
-                    <span>64-bit Windows desktop workbench</span>
+                    <span>Full Windows desktop audit workbench</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
-                    <span>Standard daily audit &amp; voucher quota</span>
+                    <span>CARO 2020, Form 3CD, GSTR-2B &amp; SA 230 workflows</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
-                    <span>Dual-pane AI chat + live Excel &amp; Markdown viewer</span>
+                    <span>Live Excel (.xlsx) &amp; Markdown working paper exports</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
-                    <span>GSTR-2B, debit/credit &amp; voucher balancing checks</span>
+                    <span>Limited agent usage per 5-hour &amp; weekly window</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
-                    <span>Local-first isolation · Raw workbooks stay on your PC</span>
+                    <span>Local-first privacy — client files stay on your PC</span>
                   </li>
                 </ul>
               </div>
@@ -163,19 +163,19 @@ export default function PricingPage() {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
-                    <span>High-capacity 5-hour &amp; weekly practice quota</span>
+                    <span>More usage than Free — higher 5-hour &amp; weekly limits</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
-                    <span>Full CARO 2020, Form 3CD &amp; Section 43B(h) workflows</span>
+                    <span>Extended capacity for large multi-tab ledgers &amp; batch reconciliations</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
-                    <span>SA 230 working papers with live Excel formulas (=SUM, =XLOOKUP)</span>
+                    <span>Commercial license for fee-earning firm engagements</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <Check className="h-4 w-4 text-slate-900 shrink-0 mt-0.5" />
-                    <span>Commercial firm license · Use across your office &amp; home PC</span>
+                    <span>Use across your office &amp; home PC via Google sign-in</span>
                   </li>
                 </ul>
               </div>

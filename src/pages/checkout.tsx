@@ -419,20 +419,20 @@ export default function CheckoutPage() {
               <div className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
                 <span className="font-medium text-slate-900">
-                  High-capacity usage for active client engagements
+                  More usage than Free — higher 5-hour &amp; weekly limits
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>Full CARO 2020, Form 3CD &amp; GSTR-2B audit workflows</span>
+                <span>Extended capacity for large multi-tab ledgers &amp; batch reconciliations</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>SA 230 Excel exports with live formulas (=SUM, =XLOOKUP)</span>
+                <span>All audit tools included (CARO 2020, Form 3CD, GSTR-2B, SA 230)</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                <span>Local-first privacy: client spreadsheets stay on your computer</span>
+                <span>Local-first privacy — client files stay on your PC</span>
               </div>
               <div className="flex items-start gap-2.5">
                 <Check className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
