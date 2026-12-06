@@ -21,6 +21,18 @@ export default function PricingPage() {
 
   const faqs = [
     {
+      q: "Does LedgerVouch automate GSTR-2B and 26AS/AIS reconciliation?",
+      a: "Yes. You can load purchase registers, GSTR-2B portal Excel/JSON exports, and Form 26AS or AIS files locally to run invoice-level ITC matching, TDS reconciliation, and variance schedules.",
+    },
+    {
+      q: "Can LedgerVouch convert bank statement PDFs to Excel and prepare BRS?",
+      a: "Yes. LedgerVouch reads digital and scanned bank statement PDFs locally, converts transactions into clean Excel tables, and reconciles them against your bank book to prepare audit-ready Bank Reconciliation Statements (BRS).",
+    },
+    {
+      q: "Does it support Tally exports, Form 3CD (AY 2026-27), Section 43B(h) MSME, and CARO 2020 clauses?",
+      a: "Yes. LedgerVouch works across exported Tally ledgers, trial balances, and Excel books to test CARO 2020 clauses, Form 3CD schedules for AY 2026-27, Section 43B(h) MSME 45-day overdue payments, and ICAI SA 230 working papers.",
+    },
+    {
       q: "Why does LedgerVouch have a strict No-Refund policy?",
       a: "Because LedgerVouch Pro unlocks immediate commercial license entitlements and allocates cloud reasoning capacity the moment payment is confirmed, all sales (₹1,999) are final. We encourage you to test the full 64-bit Windows app on the Free Forever tier before upgrading.",
     },
@@ -42,18 +54,38 @@ export default function PricingPage() {
     },
   ];
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+
   return (
     <>
       <Head>
-        <title>{`Pricing & Plans — ${SITE_CONFIG.name} for CAs, CPAs & Auditors`}</title>
+        <title key="title">{`Pricing & FAQ — ${SITE_CONFIG.name} Statutory & Tax Audit Software`}</title>
         <meta
+          key="description"
           name="description"
-          content="Simple, transparent pricing for LedgerVouch. Free plan for individual practitioners. Pro plan at ₹1,999/month for practicing CA firms and CPAs."
+          content="Simple pricing for LedgerVouch statutory & tax audit software in India. Start free forever on Windows for GSTR-2B, 26AS, Form 3CD, CARO 2020 & bank PDF to Excel; upgrade to Pro at ₹1,999/30 days."
         />
         <link rel="canonical" href={`${SITE_CONFIG.url}/pricing/`} />
-        <meta property="og:title" content="LedgerVouch Pricing — Free vs Pro Commercial License for Audit Firms" />
-        <meta property="og:description" content="Simple, transparent pricing for LedgerVouch. Free plan and Pro at ₹1,999/month flat fee." />
-        <meta property="og:url" content={`${SITE_CONFIG.url}/pricing/`} />
+        <meta key="og:title" property="og:title" content="LedgerVouch Pricing & FAQ — Free vs Pro Commercial License for CA Firms" />
+        <meta key="og:description" property="og:description" content="Start free on Windows. Upgrade to a non-recurring 30-day Pro pass at ₹1,999 for GSTR-2B, Form 3CD, CARO 2020 & trial balance audits." />
+        <meta key="og:url" property="og:url" content={`${SITE_CONFIG.url}/pricing/`} />
+        <meta key="twitter:title" name="twitter:title" content="LedgerVouch Pricing & FAQ — Free vs Pro Commercial License for CA Firms" />
+        <meta key="twitter:description" name="twitter:description" content="Transparent pricing for LedgerVouch. Free Forever plan and non-recurring ₹1,999 Pro pass via Razorpay." />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
       </Head>
 
       <main className="pt-28 pb-20 md:pt-36 md:pb-28 bg-[#FAF9F6]">

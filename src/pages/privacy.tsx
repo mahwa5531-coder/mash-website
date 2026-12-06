@@ -141,15 +141,16 @@ We will acknowledge receipt of any privacy grievance within 24 hours and resolve
   return (
     <>
       <Head>
-        <title>{`Privacy Policy — ${SITE_CONFIG.name}`}</title>
+        <title key="title">{`Privacy Policy — ${SITE_CONFIG.name}`}</title>
         <meta
+          key="description"
           name="description"
           content="Official Privacy Policy and Data Isolation Covenant for LedgerVouch desktop AI workbench."
         />
         <link rel="canonical" href={`${SITE_CONFIG.url}/privacy/`} />
-        <meta property="og:title" content="Privacy Policy — LedgerVouch" />
-        <meta property="og:description" content="Official Privacy Policy for LedgerVouch desktop AI workbench." />
-        <meta property="og:url" content={`${SITE_CONFIG.url}/privacy/`} />
+        <meta key="og:title" property="og:title" content="Privacy Policy — LedgerVouch" />
+        <meta key="og:description" property="og:description" content="Official Privacy Policy for LedgerVouch desktop AI workbench." />
+        <meta key="og:url" property="og:url" content={`${SITE_CONFIG.url}/privacy/`} />
       </Head>
 
       <main className="pt-28 pb-20 md:pt-36 md:pb-28 bg-[#FAF9F6]">

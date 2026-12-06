@@ -36,22 +36,22 @@ const ZIGZAG_ITEMS: ZigZagItem[] = [
     title: "Your financial data on the right. Your autonomous agent on the left.",
     subtitle: "Review flagged voucher lines, bank PDF feeds, and audit findings directly beside your sheet.",
     description:
-      "LedgerVouch docks an autonomous audit agent directly beside your active Excel spreadsheet, bank statement PDF, or ERP dump. Prompt the agent to verify journal vouchers, cross-reference bank entries against ledgers, or investigate suspicious accounts while watching your workbook update live on your screen.",
+      "LedgerVouch docks beside your active Excel workbook, Tally export, or bank statement PDF. Convert bank statements to Excel automatically, reconcile trial balances to Schedule III financial statements, and audit GSTR-2B or Form 26AS variances while watching your workpaper update live.",
     proofPoints: [
       {
         icon: <Layers className="h-4 w-4 text-slate-800" />,
-        label: "Side-by-Side Audit Canvas",
-        detail: "Keep general ledgers and bank statements open alongside the agent without juggling multiple windows.",
+        label: "Bank Statement PDF to Excel & BRS",
+        detail: "Extract multi-page scanned or digital bank statements into clean Excel schedules and automated BRS.",
       },
       {
         icon: <CheckCircle2 className="h-4 w-4 text-emerald-600" />,
-        label: "Instant Cell-Level Verification",
-        detail: "Flagged ledger discrepancies and accounting adjustments update directly in the active sheet.",
+        label: "Trial Balance to Financial Statements",
+        detail: "Map Tally and ERP trial balances to Schedule III groupings with live formula integrity.",
       },
       {
         icon: <Search className="h-4 w-4 text-slate-800" />,
-        label: "Cross-Format Reconciliation",
-        detail: "Cross-reference bank statement PDFs, tax portal JSONs, and multi-tab ledgers automatically.",
+        label: "GSTR-2B & 26AS/AIS Reconciliation",
+        detail: "Cross-reference GST portal JSON/Excel dumps, Form 26AS, and AIS against books automatically.",
       },
     ],
     screenshot: "/screenshots/ledgervouch_hero_dual_pane.png",

@@ -80,15 +80,16 @@ In no event shall LedgerVouch, its founder, proprietor, officers, or affiliates 
   return (
     <>
       <Head>
-        <title>{`Terms of Use — ${SITE_CONFIG.name}`}</title>
+        <title key="title">{`Terms of Use — ${SITE_CONFIG.name}`}</title>
         <meta
+          key="description"
           name="description"
           content="Official Terms of Use and Commercial Practice Licensing for LedgerVouch desktop AI workbench."
         />
         <link rel="canonical" href={`${SITE_CONFIG.url}/terms/`} />
-        <meta property="og:title" content="Terms of Use — LedgerVouch" />
-        <meta property="og:description" content="Official Terms of Use for LedgerVouch desktop AI workbench." />
-        <meta property="og:url" content={`${SITE_CONFIG.url}/terms/`} />
+        <meta key="og:title" property="og:title" content="Terms of Use — LedgerVouch" />
+        <meta key="og:description" property="og:description" content="Official Terms of Use for LedgerVouch desktop AI workbench." />
+        <meta key="og:url" property="og:url" content={`${SITE_CONFIG.url}/terms/`} />
       </Head>
 
       <main className="pt-28 pb-20 md:pt-36 md:pb-28 bg-[#FAF9F6]">

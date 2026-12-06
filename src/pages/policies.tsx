@@ -55,15 +55,16 @@ Purchases are made for software access and computational capability, not for gua
   return (
     <>
       <Head>
-        <title>{`Cancellation & Refund Policy — ${SITE_CONFIG.name}`}</title>
+        <title key="title">{`Cancellation & Refund Policy — ${SITE_CONFIG.name}`}</title>
         <meta
+          key="description"
           name="description"
           content="Official Cancellation & Refund Policy for LedgerVouch desktop software and Pro licenses."
         />
         <link rel="canonical" href={`${SITE_CONFIG.url}/policies/`} />
-        <meta property="og:title" content="Cancellation & Refund Policy — LedgerVouch" />
-        <meta property="og:description" content="Official Cancellation & Refund Policy for LedgerVouch software." />
-        <meta property="og:url" content={`${SITE_CONFIG.url}/policies/`} />
+        <meta key="og:title" property="og:title" content="Cancellation & Refund Policy — LedgerVouch" />
+        <meta key="og:description" property="og:description" content="Official Cancellation & Refund Policy for LedgerVouch software." />
+        <meta key="og:url" property="og:url" content={`${SITE_CONFIG.url}/policies/`} />
       </Head>
 
       <main className="pt-28 pb-20 md:pt-36 md:pb-28 bg-[#FAF9F6]">

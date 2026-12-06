@@ -71,13 +71,13 @@ export function HeroSection() {
         <div className="flex flex-col items-center text-center">
           {/* Main Headline */}
           <h1 className="max-w-4xl text-4xl sm:text-5xl md:text-6xl lg:text-[62px] font-bold tracking-tight text-slate-900 leading-[1.08] mb-6 font-sans">
-            The autonomous AI agent for <br className="hidden sm:inline" />
-            Chartered Accountants, CPAs &amp; Auditors.
+            AI statutory &amp; tax audit software for <br className="hidden sm:inline" />
+            Chartered Accountants &amp; Auditors.
           </h1>
 
           {/* Subhead */}
           <p className="max-w-2xl text-base sm:text-lg text-slate-600 leading-relaxed mb-8 font-sans">
-            Execute statutory audits, Form 3CD tax checks, GSTR-2B reconciliations, and forensic testing across Excel workbooks, bank statement PDFs, and ERP transaction dumps. Scan 100% of transactions with zero cloud file storage.
+            Automate Form 3CD tax audits, GSTR-2B &amp; 26AS reconciliations, bank statement PDF to Excel conversions, CARO 2020 clauses, and Tally trial balance working papers across 100% of transactions with zero cloud file storage.
           </p>
 
           {/* Action CTAs Stack */}

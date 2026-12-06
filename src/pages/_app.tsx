@@ -14,8 +14,8 @@ export default function App({ Component, pageProps }: AppProps) {
   return (
     <>
       <Head>
-        <title>{`${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`}</title>
-        <meta name="description" content={SITE_CONFIG.subhead} />
+        <title key="title">{`${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`}</title>
+        <meta key="description" name="description" content={SITE_CONFIG.subhead} />
         <meta name="author" content="LedgerVouch Engineering Team" />
         <meta name="theme-color" content="#FAF9F6" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -34,10 +34,10 @@ export default function App({ Component, pageProps }: AppProps) {
         
         {/* OpenGraph / Social Sharing */}
         <meta property="og:site_name" content="LedgerVouch" />
-        <meta property="og:title" content={`${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`} />
-        <meta property="og:description" content={SITE_CONFIG.subhead} />
+        <meta key="og:title" property="og:title" content={`${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`} />
+        <meta key="og:description" property="og:description" content={SITE_CONFIG.subhead} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${SITE_CONFIG.url}/`} />
+        <meta key="og:url" property="og:url" content={`${SITE_CONFIG.url}/`} />
         <meta property="og:image" content={`${SITE_CONFIG.url}/screenshots/ledgervouch_hero_dual_pane.png`} />
         <meta property="og:image:width" content="1440" />
         <meta property="og:image:height" content="900" />
@@ -45,8 +45,8 @@ export default function App({ Component, pageProps }: AppProps) {
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={`${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`} />
-        <meta name="twitter:description" content={SITE_CONFIG.subhead} />
+        <meta key="twitter:title" name="twitter:title" content={`${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`} />
+        <meta key="twitter:description" name="twitter:description" content={SITE_CONFIG.subhead} />
         <meta name="twitter:image" content={`${SITE_CONFIG.url}/screenshots/ledgervouch_hero_dual_pane.png`} />
       </Head>
 

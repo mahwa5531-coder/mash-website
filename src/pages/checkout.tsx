@@ -324,8 +324,9 @@ export default function CheckoutPage() {
   return (
     <>
       <Head>
-        <title>{`Checkout · LedgerVouch Pro · ${SITE_CONFIG.name}`}</title>
+        <title key="title">{`Checkout · LedgerVouch Pro · ${SITE_CONFIG.name}`}</title>
         <meta
+          key="description"
           name="description"
           content="Subscribe to LedgerVouch Pro for ₹1,999/month. Instant UPI and Card payment via Razorpay."
         />

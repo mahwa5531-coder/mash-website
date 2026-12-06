@@ -23,19 +23,19 @@ export default function UseCasesPage() {
   const cases = [
     {
       id: "statutory-audit",
-      badge: "STATUTORY AUDIT & ASSURANCE",
-      title: "Statutory Vouching & CARO 2020 Scrutiny",
-      subtitle: "Scan 100% of journal vouchers across general ledgers, trial balances, and inventory cut-offs.",
+      badge: "STATUTORY AUDIT & CARO 2020",
+      title: "Statutory Audit, CARO 2020 Clauses & Vouching",
+      subtitle: "Statutory audit software in India: scan 100% of Tally & ERP journal vouchers, trial balances, and cut-offs.",
       problem:
-        "Auditing enterprise financial statements under Companies Act / CARO 2020 or US GAAP requires substantive testing across tens of thousands of vouchers. Statistical 5% sampling leaves material misstatements, unrecorded liabilities, and inventory cut-off discrepancies undetected.",
+        "Auditing company financial statements under the Companies Act, CARO 2020 clauses, or US GAAP requires substantive testing across tens of thousands of vouchers. Statistical 5% sampling leaves material misstatements, Schedule III classification errors, and inventory cut-off discrepancies undetected.",
       solution:
-        "LedgerVouch ingests multi-tab ledgers, trial balances, and fixed asset registers locally. The autonomous agent executes 100% voucher substantive testing, verifies debit/credit integrity, validates CARO 2020 clause disclosures, and flags year-end cut-off anomalies side-by-side on your screen.",
+        "LedgerVouch ingests multi-tab trial balances, Tally ledger exports, and fixed asset registers locally. The autonomous agent executes 100% voucher substantive testing, maps trial balance to financial statements, validates CARO 2020 clauses, and flags year-end cut-off anomalies side-by-side on your screen.",
       screenshot: "/screenshots/ledgervouch_usecase_caro.png",
-      alt: "CARO 2020 21-clause statutory scrutiny schedule showing compliant and disclosed audit checks",
+      alt: "CARO 2020 clauses statutory audit schedule showing compliant and disclosed audit checks in LedgerVouch",
       activeFile: "Audit_Deliverables / CARO_2020_Schedule.xlsx",
       metrics: [
-        "100% substantive voucher coverage (zero sample-guessing)",
-        "CARO 2020 & Schedule III disclosure checks",
+        "100% substantive voucher coverage (Tally & Excel ledgers)",
+        "Clause-by-clause CARO 2020 & Schedule III financial statement mapping",
         "Automated year-end revenue & inventory cut-off testing",
       ],
       promptExample:
@@ -43,20 +43,20 @@ export default function UseCasesPage() {
     },
     {
       id: "tax-audit-compliance",
-      badge: "TAX AUDIT & REGULATORY COMPLIANCE",
-      title: "Form 3CD Clause Testing & GSTR-2B ITC Reconciliation",
-      subtitle: "Automate Section 43B(h) MSME compliance, 26AS/AIS matching, and tax audit reporting.",
+      badge: "TAX AUDIT (AY 2026-27) & GST",
+      title: "Form 3CD, GSTR-2B & 26AS Reconciliation",
+      subtitle: "Tax audit software in India: automate Form 3CD for AY 2026-27, Section 43B(h) MSME compliance, GSTR-2B & 26AS matching.",
       problem:
-        "Tax audits demand meticulous clause-by-clause documentation under Form 3CD—including Section 43B(h) micro & small enterprise 45-day payment rules, TDS defaults (Section 40(a)(ia)), and cross-reconciling GSTR-2B purchase registers against accounting books to prevent inadmissible input tax credit (ITC).",
+        "Tax audits under Section 44AB require exhaustive verification across Form 3CD for AY 2026-27—including Section 43B(h) MSME compliance 45-day payment checks, TDS mismatches in Form 26AS / AIS, and GSTR-2B vs. purchase register reconciliations to prevent blocked ITC claims.",
       solution:
-        "LedgerVouch parses purchase registers, vendor MSME certificates, bank payment debits, and GSTR-2B data files side-by-side. The agent flags overdue MSME payables subject to interest disallowance, matches invoice-level GST ITC, and produces structured clause schedules for tax audit reports.",
+        "LedgerVouch works as a dedicated GSTR-2B reconciliation tool and 26AS reconciliation software locally on your PC. It cross-checks purchase registers, MSME vendor aging, Form 26AS/AIS exports, and GSTR-2B JSON/Excel files to produce ready-to-review Form 3CD schedules.",
       screenshot: "/screenshots/ledgervouch_usecase_form3cd.png",
-      alt: "LedgerVouch dual-pane split verifying purchase registers against GSTR-2B and Form 3CD schedules",
+      alt: "LedgerVouch dual-pane split verifying purchase registers against GSTR-2B, 26AS, and Form 3CD schedules",
       activeFile: "Audit_Deliverables / Form_3CD_GSTR2B_Reconciliation.xlsx",
       metrics: [
-        "Section 43B(h) MSME 45-day payment tracking & disallowance computation",
-        "GSTR-2B vs. Books 100% invoice-level ITC matching",
-        "Clause 34 TDS deduction & deposit reconciliation",
+        "Section 43B(h) MSME compliance & 45-day overdue disallowance working",
+        "GSTR-2B reconciliation tool for invoice-level ITC matching",
+        "Form 26AS / AIS & Clause 34 TDS deduction reconciliation with books",
       ],
       promptExample:
         '"Reconcile the FY26 Purchase Register against GSTR-2B data, flag mismatched GSTINs and ineligible ITC, and test Section 43B(h) vendor aging for MSME payments exceeding 45 days."',
@@ -83,18 +83,18 @@ export default function UseCasesPage() {
     },
     {
       id: "sa230-working-papers",
-      badge: "AUDIT WORKING PAPERS (SA 230)",
-      title: "Partner-Ready Deliverables & Formula-Intact Workpapers",
-      subtitle: "Complete documentation trail with native Excel formulas (=SUM, =XLOOKUP) and audit memos.",
+      badge: "AUDIT WORKING PAPERS (ICAI SA 230)",
+      title: "ICAI Audit Working Papers & Formula-Intact Workbooks",
+      subtitle: "Audit working papers (ICAI SA 230) with native Excel formulas (=SUM, =XLOOKUP) and partner memos.",
       problem:
-        "Under Standard on Auditing (SA) 230 and PCAOB documentation rules, auditors must preserve the record of procedures performed, evidence obtained, and conclusions reached. Static AI outputs or copied numbers cannot be verified by signing audit partners or peer reviewers.",
+        "Under ICAI Standard on Auditing (SA) 230 and PCAOB rules, audit working papers must record procedures performed, evidence verified, and partner review conclusions. Static pasted numbers fail peer review and NFRA documentation scrutiny.",
       solution:
-        "LedgerVouch compiles transparent audit documentation. Every finding is accompanied by a step-by-step reasoning trail citing exact voucher numbers and workbook coordinates. Final deliverable workpapers render as executive markdown audit memos and export as native .xlsx files containing live, dynamic Excel formulas (=SUM, =AVERAGE, =XLOOKUP) for immediate client presentation.",
+        "LedgerVouch compiles complete ICAI audit working papers locally. Every finding links back to exact voucher numbers and ledger coordinates, and final deliverables export as native .xlsx workbooks with live dynamic Excel formulas (=SUM, =AVERAGE, =XLOOKUP) plus executive audit memorandums.",
       screenshot: "/screenshots/ledgervouch_usecase_workpapers.png",
-      alt: "Dual-pane interface displaying SA 230 Trial Balance Lead Schedule with audit adjustments and sign-off status",
+      alt: "Dual-pane interface displaying ICAI SA 230 Trial Balance Lead Schedule working paper with audit adjustments",
       activeFile: "Audit_Deliverables / SA230_Lead_Schedule_FY26.xlsx",
       metrics: [
-        "SA 230 / PCAOB compliant audit documentation trail",
+        "ICAI SA 230 & NFRA peer-review ready audit working papers",
         "Native .xlsx workpaper exports with live dynamic formulas",
         "Partner-ready executive audit memorandums in markdown",
       ],
@@ -106,15 +106,18 @@ export default function UseCasesPage() {
   return (
     <>
       <Head>
-        <title>Use Cases — {SITE_CONFIG.name} for CAs, CPAs &amp; Auditors</title>
+        <title key="title">{`Statutory Audit, Form 3CD, GSTR-2B & Tally Audit Use Cases — ${SITE_CONFIG.name}`}</title>
         <meta
+          key="description"
           name="description"
-          content="Explore real-world assurance workflows for LedgerVouch: Statutory CARO 2020 audits, Form 3CD tax clause testing, Benford's Law forensic checks, and SA 230 working papers."
+          content="See how CA firms use LedgerVouch for statutory audits, CARO 2020 clauses, Form 3CD for AY 2026-27, GSTR-2B & 26AS reconciliation, bank statement PDF to Excel, and ICAI audit working papers."
         />
         <link rel="canonical" href={`${SITE_CONFIG.url}/use-cases/`} />
-        <meta property="og:title" content="LedgerVouch Use Cases — Statutory, Tax, Forensic &amp; SA 230 Working Papers" />
-        <meta property="og:description" content="Explore real-world audit workflows for LedgerVouch on Windows with local-first file isolation." />
-        <meta property="og:url" content={`${SITE_CONFIG.url}/use-cases/`} />
+        <meta key="og:title" property="og:title" content="LedgerVouch Use Cases — Statutory Audit, Form 3CD, GSTR-2B & Bank Statement AI" />
+        <meta key="og:description" property="og:description" content="Explore real Indian CA & CPA workflows: CARO 2020, Form 3CD AY 2026-27, Section 43B(h) MSME, GSTR-2B & 26AS reconciliation, bank PDF to Excel, and Tally audit." />
+        <meta key="og:url" property="og:url" content={`${SITE_CONFIG.url}/use-cases/`} />
+        <meta key="twitter:title" name="twitter:title" content="LedgerVouch Use Cases — Statutory Audit, Form 3CD, GSTR-2B & Bank Statement AI" />
+        <meta key="twitter:description" name="twitter:description" content="Automate CARO 2020, Form 3CD AY 2026-27, GSTR-2B & 26AS matching, bank statement PDF to Excel, and ICAI SA 230 audit working papers locally." />
       </Head>
 
       <main className="pt-28 pb-16 md:pt-36 md:pb-24 bg-[#FAF9F6]">
@@ -125,11 +128,11 @@ export default function UseCasesPage() {
               ASSURANCE &amp; AUDIT WORKFLOWS
             </Badge>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 mb-4 font-sans">
-              Engineered for high-stakes <br className="hidden sm:inline" />
-              audit &amp; assurance practice.
+              Statutory audit, tax audit &amp; <br className="hidden sm:inline" />
+              GST reconciliation workflows.
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-sans">
-              See how Chartered Accountants, CPAs, statutory auditors, and tax practitioners use LedgerVouch to automate substantive vouching, regulatory compliance, and partner-ready deliverables.
+              See how Chartered Accountants, CPAs, and audit teams use LedgerVouch for CARO 2020 scrutiny, Form 3CD for AY 2026-27, GSTR-2B &amp; 26AS matching, bank statement PDF to Excel extraction, and ICAI SA 230 working papers.
             </p>
           </div>
 
@@ -219,6 +222,33 @@ export default function UseCasesPage() {
               </div>
             ))}
           </div>
+
+          {/* Everyday CA Automation Capabilities */}
+          <section className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-2xs space-y-3">
+              <div className="flex items-center gap-2.5 text-slate-900">
+                <Receipt className="h-5 w-5" />
+                <h2 className="text-lg font-bold tracking-tight font-sans">
+                  Bank Statement PDF to Excel AI &amp; BRS
+                </h2>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+                Extract multi-page digital or scanned bank statement PDFs directly into structured Excel tables, classify narrations, and build Bank Reconciliation Statements (BRS) matching your cash book with zero manual retyping.
+              </p>
+            </Card>
+
+            <Card className="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-2xs space-y-3">
+              <div className="flex items-center gap-2.5 text-slate-900">
+                <FileSpreadsheet className="h-5 w-5" />
+                <h2 className="text-lg font-bold tracking-tight font-sans">
+                  Trial Balance to Financial Statements &amp; Tally Audit
+                </h2>
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-sans">
+                Use LedgerVouch as a local Tally audit tool to inspect exported ledgers, map trial balances to Schedule III financial statements, run year-on-year ratio analytics, and flag negative cash or suspense balances instantly.
+              </p>
+            </Card>
+          </section>
 
           {/* Bottom CTA Card */}
           <div className="mt-24 rounded-2xl border border-slate-200/90 bg-white p-8 md:p-12 shadow-md text-center max-w-3xl mx-auto">

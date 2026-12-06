@@ -7,23 +7,23 @@ export function HowItWorks() {
     {
       number: "01",
       icon: <FileSpreadsheet className="h-5 w-5 text-slate-800" />,
-      title: "Connect Any Financial File",
+      title: "Connect Tally, Excel & Bank PDFs",
       description:
-        "Open client Excel workbooks, bank statement PDFs, CSV transaction dumps, or ERP ledger extracts directly from your PC with zero cloud file storage.",
+        "Open Tally ledger exports, trial balances, bank statement PDFs, and CSV dumps directly from your PC—with AI bank statement to Excel extraction and zero cloud file storage.",
     },
     {
       number: "02",
       icon: <Cpu className="h-5 w-5 text-slate-800" />,
-      title: "Autonomous Audit & Assurance",
+      title: "Statutory, Tax & GST Automation",
       description:
-        "The agent executes comprehensive audit routines—testing 100% of journal vouchers, cross-referencing bank statement PDFs against ledgers, and automating Form 3CD tax clause testing.",
+        "Execute full-population audit routines—testing 100% of journal vouchers, running GSTR-2B & 26AS reconciliations, checking Section 43B(h) MSME overdue bills, and verifying CARO 2020 clauses.",
     },
     {
       number: "03",
       icon: <FileCheck className="h-5 w-5 text-slate-800" />,
-      title: "SA 230 Compliant Working Papers",
+      title: "ICAI SA 230 Audit Working Papers",
       description:
-        "Review highlighted variance rows on the spreadsheet canvas. The agent drafts partner review memos and exports native Excel workpapers with live, working formulas intact.",
+        "Review variance rows alongside trial balance to financial statement schedules. Export partner-ready memos and formula-intact Excel working papers aligned with ICAI SA 230 standards.",
     },
   ];
 

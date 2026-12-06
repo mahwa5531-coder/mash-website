@@ -10,15 +10,18 @@ export default function DownloadPage() {
   return (
     <>
       <Head>
-        <title>{`Download ${SITE_CONFIG.name} for Windows`}</title>
+        <title key="title">{`Download ${SITE_CONFIG.name} for Windows — Statutory & Tax Audit Software`}</title>
         <meta
+          key="description"
           name="description"
-          content="Download LedgerVouch for Windows. The autonomous desktop AI agent for Chartered Accountants, CPAs, and auditors."
+          content="Download LedgerVouch for Windows. Local-first statutory audit software in India for CARO 2020 clauses, Form 3CD, GSTR-2B & 26AS reconciliation, and bank statement PDF to Excel."
         />
         <link rel="canonical" href={`${SITE_CONFIG.url}/download/`} />
-        <meta property="og:title" content="Download LedgerVouch for Windows" />
-        <meta property="og:description" content="Official Windows installer for LedgerVouch. Local-first file isolation with zero cloud file storage." />
-        <meta property="og:url" content={`${SITE_CONFIG.url}/download/`} />
+        <meta key="og:title" property="og:title" content="Download LedgerVouch for Windows — Statutory & Tax Audit Software" />
+        <meta key="og:description" property="og:description" content="Official Windows installer for LedgerVouch. Run statutory audits, Form 3CD, GSTR-2B & 26AS reconciliations locally with zero cloud file storage." />
+        <meta key="og:url" property="og:url" content={`${SITE_CONFIG.url}/download/`} />
+        <meta key="twitter:title" name="twitter:title" content="Download LedgerVouch for Windows — Statutory & Tax Audit Software" />
+        <meta key="twitter:description" name="twitter:description" content="Official Windows installer for LedgerVouch. Automate CARO 2020, Form 3CD, GSTR-2B & 26AS reconciliations locally." />
       </Head>
 
       <main className="pt-28 pb-16 md:pt-36 md:pb-24 bg-[#FAF9F6]">
@@ -28,7 +31,7 @@ export default function DownloadPage() {
               Download LedgerVouch for Windows
             </h1>
             <p className="text-base text-slate-600 leading-relaxed font-sans">
-              The autonomous desktop AI agent for Chartered Accountants, CPAs, and auditors.
+              Local-first statutory audit, tax audit, and GST reconciliation software for Chartered Accountants, CPAs, and audit firms.
             </p>
           </div>
 
