@@ -16,6 +16,8 @@ import {
   WebSession,
   apiJson,
   clearWebSession,
+  fetchPlanSku,
+  formatInrFromPaise,
   getWebSession,
   startGoogleSignIn,
 } from "@/lib/utils";
@@ -122,7 +124,20 @@ export default function CheckoutPage() {
   const [sessionChecked, setSessionChecked] = React.useState(false);
   const [isProcessing, setIsProcessing] = React.useState(false);
   const [paymentError, setPaymentError] = React.useState<string | null>(null);
+  const [proPrice, setProPrice] = React.useState("₹1,999");
   const idempotencyKeyRef = React.useRef<string | null>(null);
+
+  React.useEffect(() => {
+    let active = true;
+    fetchPlanSku(PRO_SKU_ID).then((sku) => {
+      if (active && sku && sku.amount_paise > 0) {
+        setProPrice(formatInrFromPaise(sku.amount_paise));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   React.useEffect(() => {
     if (!router.isReady) return;
@@ -384,7 +399,7 @@ export default function CheckoutPage() {
 
               <div className="flex items-baseline gap-1.5">
                 <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                  ₹1,999
+                  {proPrice}
                 </span>
                 <span className="text-xs text-slate-500 font-medium">/ month</span>
                 <span className="text-[11px] text-slate-400 ml-auto">Flat fee · No auto-debit</span>
@@ -450,7 +465,7 @@ export default function CheckoutPage() {
                   disabled={isProcessing}
                   className="w-full h-12 text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-white rounded-xl shadow-xs gap-2 cursor-pointer transition-all"
                 >
-                  <span>{isProcessing ? "Opening Payment..." : "Pay ₹1,999"}</span>
+                  <span>{isProcessing ? "Opening Payment..." : `Pay ${proPrice}`}</span>
                 </Button>
               ) : (
                 <div className="space-y-2.5">

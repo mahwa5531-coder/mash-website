@@ -128,3 +128,26 @@ export async function apiJson<T>(path: string, init: RequestInit = {}): Promise<
   }
   return data as T;
 }
+
+export interface PlanSKU {
+  id: string;
+  label: string;
+  plan_code: string;
+  period_days: number;
+  amount_paise: number;
+  badge?: string;
+}
+
+export function formatInrFromPaise(amountPaise: number): string {
+  const rupees = Math.round(amountPaise / 100);
+  return `₹${rupees.toLocaleString("en-IN")}`;
+}
+
+export async function fetchPlanSku(skuId = "plan_pro_1m"): Promise<PlanSKU | null> {
+  try {
+    const res = await apiJson<{ skus?: PlanSKU[] }>("/v1/payments/catalog");
+    return res.skus?.find((s) => s.id === skuId) ?? null;
+  } catch {
+    return null;
+  }
+}

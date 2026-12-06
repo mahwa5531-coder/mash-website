@@ -6,10 +6,26 @@ import { Check, Download, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { SITE_CONFIG } from "@/content/site-config";
-import { getWebSession, startGoogleSignIn } from "@/lib/utils";
+import { fetchPlanSku, formatInrFromPaise, getWebSession, startGoogleSignIn } from "@/lib/utils";
+
+const PRO_SKU_ID = "plan_pro_1m";
 
 export default function PricingPage() {
   const router = useRouter();
+  const [proPrice, setProPrice] = React.useState("₹1,999");
+  const [proPeriodDays, setProPeriodDays] = React.useState(30);
+
+  React.useEffect(() => {
+    let active = true;
+    fetchPlanSku(PRO_SKU_ID).then((sku) => {
+      if (!active || !sku || sku.amount_paise <= 0) return;
+      setProPrice(formatInrFromPaise(sku.amount_paise));
+      if (sku.period_days > 0) setProPeriodDays(sku.period_days);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleUpgradePro = () => {
     if (getWebSession()) {
@@ -34,7 +50,7 @@ export default function PricingPage() {
     },
     {
       q: "Why does LedgerVouch have a strict No-Refund policy?",
-      a: "Because LedgerVouch Pro unlocks immediate commercial license entitlements and allocates cloud reasoning capacity the moment payment is confirmed, all sales (₹1,999) are final. We encourage you to test the full 64-bit Windows app on the Free Forever tier before upgrading.",
+      a: `Because LedgerVouch Pro unlocks immediate commercial license entitlements and allocates cloud reasoning capacity the moment payment is confirmed, all sales (${proPrice}) are final. We encourage you to test the full 64-bit Windows app on the Free Forever tier before upgrading.`,
     },
     {
       q: "Does LedgerVouch auto-renew or charge my UPI/card next month?",
@@ -177,10 +193,10 @@ export default function PricingPage() {
                 <div className="pb-6 border-b border-slate-100">
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-4xl font-bold text-slate-900 tracking-tight font-sans">
-                      ₹1,999
+                      {proPrice}
                     </span>
                     <span className="text-xs text-slate-500 font-medium">
-                      / 30 days
+                      / {proPeriodDays} days
                     </span>
                   </div>
                   <p className="text-[11px] text-slate-500 mt-1.5">
