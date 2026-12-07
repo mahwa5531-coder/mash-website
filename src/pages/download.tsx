@@ -1,12 +1,24 @@
 import * as React from "react";
 import Head from "next/head";
 import Link from "next/link";
-import { Download, ShieldCheck, ArrowRight } from "lucide-react";
+import { Download, ShieldCheck, ArrowRight, Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SITE_CONFIG } from "@/content/site-config";
 
 export default function DownloadPage() {
+  const [copiedHash, setCopiedHash] = React.useState(false);
+
+  const handleCopySha256 = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_CONFIG.installer.sha256);
+      setCopiedHash(true);
+      setTimeout(() => setCopiedHash(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
+
   return (
     <>
       <Head>
@@ -36,28 +48,73 @@ export default function DownloadPage() {
           </div>
 
           {/* Main Download Card */}
-          <Card className="border-slate-200/90 shadow-sm p-10 md:p-14 mb-12 bg-white text-center">
+          <Card className="border-slate-200/90 shadow-sm p-8 sm:p-10 md:p-14 mb-12 bg-white text-center">
             <div className="max-w-xl mx-auto space-y-6">
-              <h2 className="text-3xl font-bold text-slate-900 font-sans tracking-tight">
-                LedgerVouch for Windows
-              </h2>
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-mono text-slate-600">
+                  <span>v{SITE_CONFIG.version}</span>
+                  <span>·</span>
+                  <span>{SITE_CONFIG.installer.platform}</span>
+                  <span>·</span>
+                  <span>{SITE_CONFIG.installer.sizeDisplay}</span>
+                </div>
+                <h2 className="text-3xl font-bold text-slate-900 font-sans tracking-tight pt-1">
+                  LedgerVouch for Windows
+                </h2>
+              </div>
 
               <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed font-sans">
                 Install the standalone desktop application to audit financial ledgers, tax compliance schedules, and bank statement PDFs locally without uploading files to cloud storage.
               </p>
 
-              <div className="pt-2">
+              <div className="pt-1">
                 <a href={SITE_CONFIG.installer.downloadPath} download>
                   <Button size="lg" className="gap-2.5 text-sm px-8 h-13 font-semibold shadow-md bg-slate-900 hover:bg-slate-800 text-white w-full sm:w-auto">
                     <Download className="h-4 w-4" />
-                    <span>Download LedgerVouch for Windows (.exe)</span>
+                    <span>Download for Windows ({SITE_CONFIG.installer.sizeDisplay})</span>
                   </Button>
                 </a>
               </div>
 
-              <div className="flex items-center justify-center gap-2 text-xs text-slate-500 pt-2 font-sans">
-                <ShieldCheck className="h-4 w-4 text-emerald-600" />
+              <div className="flex items-center justify-center gap-2 text-xs text-slate-500 font-sans">
+                <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
                 <span>Local-first execution · Raw spreadsheets are never uploaded to cloud storage</span>
+              </div>
+
+              {/* Verification & SmartScreen Note */}
+              <div className="pt-4 border-t border-slate-100 space-y-2.5 text-left">
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-200/80 bg-slate-50/80 px-3 py-2">
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                      SHA-256 Checksum ({SITE_CONFIG.installer.fileName})
+                    </div>
+                    <div className="text-[11px] font-mono text-slate-700 truncate">
+                      {SITE_CONFIG.installer.sha256}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopySha256}
+                    className="shrink-0 inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                    aria-label="Copy SHA-256 checksum"
+                  >
+                    {copiedHash ? (
+                      <>
+                        <Check className="h-3 w-3 text-emerald-600" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3 text-slate-500" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <p className="text-[11px] text-slate-500 leading-relaxed font-sans">
+                  Preview build v{SITE_CONFIG.version}: if Windows SmartScreen prompts before code signing, verify the SHA-256 above and click <span className="font-medium text-slate-700">More info → Run anyway</span>.
+                </p>
               </div>
             </div>
           </Card>
@@ -70,7 +127,7 @@ export default function DownloadPage() {
               </div>
               <h3 className="text-sm font-semibold text-slate-900 font-sans">Download Installer</h3>
               <p className="text-xs text-slate-500 leading-relaxed font-sans">
-                Save the setup executable to your computer.
+                Save {SITE_CONFIG.installer.fileName} to your Windows PC.
               </p>
             </div>
 
@@ -88,7 +145,7 @@ export default function DownloadPage() {
               <div className="h-7 w-7 rounded-full bg-slate-900 text-white font-mono text-xs flex items-center justify-center font-bold">
                 3
               </div>
-              <h3 className="text-sm font-semibold text-slate-900 font-sans">Start Auditing</h3>
+              <h3 className="text-sm font-semibold text-slate-900 font-sans">Open LedgerVouch</h3>
               <p className="text-xs text-slate-500 leading-relaxed font-sans">
                 Open any Excel workbook, bank statement PDF, or ERP dump and audit locally.
               </p>

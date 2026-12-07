@@ -206,9 +206,12 @@ async function main() {
     assert.strictEqual(confirmPayload?.razorpay_payment_id, "pay_rzp_123");
     await page.locator("text=pay_rzp_123").waitFor();
     await page.locator("text=ca.real@firm.in").waitFor();
+    await page.locator('button:has-text("Open LedgerVouch on Windows")').waitFor();
 
-    // 5. Desktop OAuth flow: /auth/success/?grant=wgrant_desktop_1 -> desktop/code + bridge ping
-    await page.goto(`${base}/auth/success/?grant=wgrant_desktop_1`, { waitUntil: "networkidle" });
+    // 5. Desktop OAuth flow: loopback_port=8000 MUST win over leftover mash_post_auth=/checkout
+    await page.goto(`${base}/pricing/`, { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => sessionStorage.setItem("mash_post_auth", "/checkout"));
+    await page.goto(`${base}/auth/success/?grant=wgrant_desktop_1&loopback_port=8000`, { waitUntil: "networkidle" });
     await page.waitForTimeout(900);
     assert.strictEqual(webSessionCalls, 2);
     assert.strictEqual(desktopCodeCalls, 1);

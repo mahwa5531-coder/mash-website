@@ -15,29 +15,6 @@ export function assetPath(path: string): string {
   return `${basePath}${cleanPath}`;
 }
 
-/** Fires the local desktop bridge ping first, then triggers the OS protocol dialog. */
-export function triggerDesktopHandoff(
-  protocolUrl: string,
-  bridgePath: string,
-  payload: Record<string, unknown>
-): void {
-  try {
-    fetch(`http://localhost:8000${bridgePath}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    }).catch(() => {});
-  } catch {
-    // Loopback inactive when desktop app is closed
-  }
-
-  try {
-    window.location.href = protocolUrl;
-  } catch {
-    // Handled by browser
-  }
-}
-
 export interface WebSession {
   access_token: string;
   expires_at: number;
@@ -47,6 +24,18 @@ export interface WebSession {
 
 const WEB_SESSION_KEY = "mash_web_session";
 const POST_AUTH_KEY = "mash_post_auth";
+const DESKTOP_ORIGIN_KEY = "mash_desktop_origin";
+
+export function markDesktopOrigin(): void {
+  if (typeof window !== "undefined") {
+    window.sessionStorage.setItem(DESKTOP_ORIGIN_KEY, "1");
+  }
+}
+
+export function isDesktopOrigin(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.sessionStorage.getItem(DESKTOP_ORIGIN_KEY) === "1";
+}
 
 export function getWebSession(): WebSession | null {
   if (typeof window === "undefined") return null;

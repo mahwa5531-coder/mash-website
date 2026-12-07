@@ -8,7 +8,6 @@ import {
   consumePostAuthRedirect,
   saveWebSession,
   startGoogleSignIn,
-  triggerDesktopHandoff,
 } from "@/lib/utils";
 
 interface WebSessionResponse {
@@ -27,8 +26,9 @@ type GrantResolution =
 // Deduplicate single-use wgrant_ redemption across React StrictMode double-mounts
 const inflightGrants = new Map<string, Promise<GrantResolution>>();
 
-function resolveGrantOnce(grant: string): Promise<GrantResolution> {
-  const existing = inflightGrants.get(grant);
+function resolveGrantOnce(grant: string, isDesktopFlow: boolean): Promise<GrantResolution> {
+  const cacheKey = `${grant}:${isDesktopFlow ? "desktop" : "web"}`;
+  const existing = inflightGrants.get(cacheKey);
   if (existing) return existing;
 
   const task = (async (): Promise<GrantResolution> => {
@@ -37,7 +37,8 @@ function resolveGrantOnce(grant: string): Promise<GrantResolution> {
       body: JSON.stringify({ grant }),
     });
 
-    const postAuth = consumePostAuthRedirect();
+    // ponytail: explicit desktop loopback_port always takes priority over any stale website mash_post_auth redirect
+    const postAuth = isDesktopFlow ? null : consumePostAuthRedirect();
     if (postAuth === "/checkout" && sessionData?.access_token) {
       saveWebSession(sessionData);
       return { kind: "checkout" };
@@ -58,7 +59,7 @@ function resolveGrantOnce(grant: string): Promise<GrantResolution> {
     throw new Error("Missing desktop pairing code");
   })();
 
-  inflightGrants.set(grant, task);
+  inflightGrants.set(cacheKey, task);
   return task;
 }
 
@@ -109,7 +110,7 @@ export default function AuthSuccessPage() {
         if (!cancelled) executeHandoff(directCode);
       }, 400);
     } else if (grant) {
-      resolveGrantOnce(grant)
+      resolveGrantOnce(grant, loopbackPort !== null)
         .then((res) => {
           if (cancelled) return;
           if (res.kind === "checkout") {
@@ -181,14 +182,20 @@ export default function AuthSuccessPage() {
                 Authentication could not be completed.
               </h1>
               <p className="text-sm text-slate-500 font-sans leading-relaxed">
-                {authError}{" "}
-                <button
-                  type="button"
-                  onClick={() => startGoogleSignIn(undefined, loopbackPort)}
-                  className="text-blue-600 hover:text-blue-700 underline font-medium cursor-pointer transition-colors"
-                >
-                  Try again
-                </button>
+                {loopbackPort !== null ? (
+                  "Sign-in link expired or already used. Please return to LedgerVouch on your PC and click Continue with Google again."
+                ) : (
+                  <>
+                    {authError}{" "}
+                    <button
+                      type="button"
+                      onClick={() => startGoogleSignIn("/checkout")}
+                      className="text-blue-600 hover:text-blue-700 underline font-medium cursor-pointer transition-colors"
+                    >
+                      Try again
+                    </button>
+                  </>
+                )}
               </p>
             </>
           ) : (

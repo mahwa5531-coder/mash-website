@@ -228,7 +228,7 @@ export default function CheckoutPage() {
           amount: checkout.order.amount_paise,
           currency: checkout.order.currency || "INR",
           name: SITE_CONFIG.name,
-          description: "LedgerVouch Pro — Monthly Practice License",
+          description: "LedgerVouch Pro — 30-Day Non-Recurring Pass",
           prefill: {
             email: activeSession.email,
             name: activeSession.display_name || undefined,
@@ -343,7 +343,7 @@ export default function CheckoutPage() {
         <meta
           key="description"
           name="description"
-          content="Subscribe to LedgerVouch Pro for ₹1,999/month. Instant UPI and Card payment via Razorpay."
+          content="Get a 30-day non-recurring LedgerVouch Pro pass for ₹1,999. No auto-debit. Instant UPI and Card payment via Razorpay."
         />
         <meta name="robots" content="noindex, nofollow" />
       </Head>
@@ -401,8 +401,8 @@ export default function CheckoutPage() {
                 <span className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
                   {proPrice}
                 </span>
-                <span className="text-xs text-slate-500 font-medium">/ month</span>
-                <span className="text-[11px] text-slate-400 ml-auto">Flat fee · No auto-debit</span>
+                <span className="text-xs text-slate-500 font-medium">/ 30 days</span>
+                <span className="text-[11px] text-slate-400 ml-auto">Flat pass · No auto-debit</span>
               </div>
             </div>
 
