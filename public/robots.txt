@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://coauditz.ai/sitemap.xml
+Sitemap: https://ledgervouch.com/sitemap.xml
