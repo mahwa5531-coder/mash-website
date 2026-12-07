@@ -31,8 +31,8 @@ export interface SiteConfig {
 export const SITE_CONFIG: SiteConfig = {
   name: "LedgerVouch",
   // ponytail: single source of truth — override via NEXT_PUBLIC_SITE_URL / NEXT_PUBLIC_API_URL or update here when domain is purchased
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://coauditz.ai").replace(/\/+$/, ""),
-  apiUrl: (process.env.NEXT_PUBLIC_API_URL || "https://api.coauditz.ai").replace(/\/+$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://ledgervouch.com").replace(/\/+$/, ""),
+  apiUrl: (process.env.NEXT_PUBLIC_API_URL || "https://api.ledgervouch.com").replace(/\/+$/, ""),
   tagline: "Statutory Audit, Tax Audit & GSTR-2B Software for CAs",
   subhead: "AI statutory audit and tax audit software in India for CAs, CPAs & auditors. Automate Form 3CD, GSTR-2B & 26AS reconciliation, bank statement PDF to Excel, CARO 2020 clauses, and trial balance working papers locally on Windows.",
   version: "0.1.0",
@@ -54,8 +54,8 @@ export const SITE_CONFIG: SiteConfig = {
   },
   // ponytail: single source of truth before domain purchase — replace these 3 lines when your domain is live
   contact: {
-    supportEmail: "support@coauditz.ai",
-    privacyEmail: "privacy@coauditz.ai",
-    legalEmail: "legal@coauditz.ai",
+    supportEmail: "support@ledgervouch.com",
+    privacyEmail: "privacy@ledgervouch.com",
+    legalEmail: "legal@ledgervouch.com",
   }
 };

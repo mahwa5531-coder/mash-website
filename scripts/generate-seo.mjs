@@ -5,7 +5,7 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // ponytail: derive out/robots.txt and out/sitemap.xml from NEXT_PUBLIC_SITE_URL at build time so custom domains & GitHub Pages never drift out of sync
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://coauditz.ai").replace(/\/+$/, "");
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://ledgervouch.com").replace(/\/+$/, "");
 const outDir = path.resolve(__dirname, "..", "out");
 const lastMod = "2026-12-06";
 

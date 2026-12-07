@@ -69,7 +69,7 @@ async function main() {
     let confirmPayload = null;
     let oauthTriggered = false;
 
-    await page.route("https://api.coauditz.ai/**", async (route) => {
+    await page.route("https://api.ledgervouch.com/**", async (route) => {
       const url = route.request().url();
       if (url.endsWith("/v1/auth/oauth/google")) {
         oauthTriggered = true;
