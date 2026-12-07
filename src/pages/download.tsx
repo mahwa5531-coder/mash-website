@@ -28,10 +28,10 @@ export default function DownloadPage() {
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-4 font-sans">
-              Download LedgerVouch
+              Download LedgerVouch for Windows
             </h1>
             <p className="text-base text-slate-600 leading-relaxed font-sans">
-              Available for {SITE_CONFIG.installer.platform}.
+              Local-first statutory audit, tax audit, and GST reconciliation software for Chartered Accountants, CPAs, and audit firms.
             </p>
           </div>
 
@@ -43,21 +43,21 @@ export default function DownloadPage() {
               </h2>
 
               <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed font-sans">
-                Audit financial ledgers, Form 3CD schedules, GSTR-2B reconciliations, and bank statement PDFs locally on your PC.
+                Install the standalone desktop application to audit financial ledgers, tax compliance schedules, and bank statement PDFs locally without uploading files to cloud storage.
               </p>
 
               <div className="pt-2">
                 <a href={SITE_CONFIG.installer.downloadPath} download>
                   <Button size="lg" className="gap-2.5 text-sm px-8 h-13 font-semibold shadow-md bg-slate-900 hover:bg-slate-800 text-white w-full sm:w-auto">
                     <Download className="h-4 w-4" />
-                    <span>Download for Windows (.exe)</span>
+                    <span>Download LedgerVouch for Windows (.exe)</span>
                   </Button>
                 </a>
               </div>
 
               <div className="flex items-center justify-center gap-2 text-xs text-slate-500 pt-2 font-sans">
-                <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
-                <span>Local-first execution · Raw spreadsheets never leave your PC</span>
+                <ShieldCheck className="h-4 w-4 text-emerald-600" />
+                <span>Local-first execution · Raw spreadsheets are never uploaded to cloud storage</span>
               </div>
             </div>
           </Card>
@@ -70,7 +70,7 @@ export default function DownloadPage() {
               </div>
               <h3 className="text-sm font-semibold text-slate-900 font-sans">Download Installer</h3>
               <p className="text-xs text-slate-500 leading-relaxed font-sans">
-                Save the Windows setup file to your computer.
+                Save the setup executable to your computer.
               </p>
             </div>
 
@@ -88,14 +88,14 @@ export default function DownloadPage() {
               <div className="h-7 w-7 rounded-full bg-slate-900 text-white font-mono text-xs flex items-center justify-center font-bold">
                 3
               </div>
-              <h3 className="text-sm font-semibold text-slate-900 font-sans">Open LedgerVouch</h3>
+              <h3 className="text-sm font-semibold text-slate-900 font-sans">Start Auditing</h3>
               <p className="text-xs text-slate-500 leading-relaxed font-sans">
-                Open any Excel workbook, bank statement PDF, or ledger export and start auditing.
+                Open any Excel workbook, bank statement PDF, or ERP dump and audit locally.
               </p>
             </div>
           </div>
 
-          {/* Commercial licensing link */}
+          {/* Need help or commercial licensing link */}
           <div className="text-center pt-4">
             <Link href="/pricing" className="inline-flex items-center gap-1.5 text-xs text-slate-600 hover:text-slate-900 font-medium">
               <span>Looking for commercial firm licensing? View Plans &amp; Pricing</span>

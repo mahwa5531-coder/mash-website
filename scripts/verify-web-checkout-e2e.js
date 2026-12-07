@@ -206,7 +206,6 @@ async function main() {
     assert.strictEqual(confirmPayload?.razorpay_payment_id, "pay_rzp_123");
     await page.locator("text=pay_rzp_123").waitFor();
     await page.locator("text=ca.real@firm.in").waitFor();
-    await page.locator('button:has-text("Open LedgerVouch on Windows")').waitFor();
 
     // 5. Desktop OAuth flow: loopback_port=8000 MUST win over leftover mash_post_auth=/checkout
     await page.goto(`${base}/pricing/`, { waitUntil: "domcontentloaded" });

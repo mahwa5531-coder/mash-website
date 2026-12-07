@@ -2,10 +2,9 @@ import * as React from "react";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { Check, ArrowRight, Download } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Check } from "lucide-react";
 import { SITE_CONFIG } from "@/content/site-config";
-import { getWebSession, isDesktopOrigin } from "@/lib/utils";
+import { getWebSession, triggerDesktopHandoff } from "@/lib/utils";
 
 export default function CheckoutSuccessPage() {
   const router = useRouter();
@@ -24,25 +23,23 @@ export default function CheckoutSuccessPage() {
   const protocolHref = `ledgervouch://payment/success?plan=pro&payment_id=${encodeURIComponent(paymentId)}`;
 
   const executeHandoff = React.useCallback(() => {
-    try {
-      window.location.href = protocolHref;
-    } catch {
-      // Handled by browser
-    }
-  }, [protocolHref]);
+    triggerDesktopHandoff(protocolHref, "/api/license/refresh", {
+      email: userEmail,
+      payment_id: paymentId,
+      plan: "pro",
+    });
+  }, [userEmail, paymentId, protocolHref]);
 
-  // Auto-open desktop app only when the buyer originated from the LedgerVouch desktop app;
-  // web-first buyers click the explicit Open LedgerVouch or Download buttons without OS protocol popups.
+  // Settle document and auto-trigger native protocol prompt
   React.useEffect(() => {
     if (!router.isReady) return;
-    if (query.source !== "desktop" && !isDesktopOrigin()) return;
 
     const timer = setTimeout(() => {
       executeHandoff();
     }, 400);
 
     return () => clearTimeout(timer);
-  }, [router.isReady, query.source, executeHandoff]);
+  }, [router.isReady, executeHandoff]);
 
   const handleManualClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -52,11 +49,10 @@ export default function CheckoutSuccessPage() {
   return (
     <>
       <Head>
-        <title key="title">{`Payment Successful · ${SITE_CONFIG.name}`}</title>
+        <title>{`Payment Successful · ${SITE_CONFIG.name}`}</title>
         <meta
-          key="description"
           name="description"
-          content="Your 30-day LedgerVouch Pro pass is active. Open LedgerVouch on Windows or download the installer."
+          content="Your LedgerVouch Pro subscription is active. Launch LedgerVouch on Windows or download the installer."
         />
         <meta name="robots" content="noindex, nofollow" />
       </Head>
@@ -78,15 +74,15 @@ export default function CheckoutSuccessPage() {
 
             {/* Reassurance Subtitle */}
             <p className="text-sm text-slate-600 font-sans leading-relaxed mb-6">
-              Your 30-day non-recurring LedgerVouch Pro pass is now active for{" "}
-              <span className="font-medium text-slate-900">{userEmail}</span>. Zero auto-debit mandates apply.
+              Your LedgerVouch Pro subscription is now active. A confirmation receipt has been sent to{" "}
+              <span className="font-medium text-slate-900">{userEmail}</span>.
             </p>
 
             {/* Compact 4-Row Order Summary Pill */}
             <div className="bg-slate-50/80 rounded-xl border border-slate-200/60 p-4 mb-6 text-left space-y-2 text-xs font-sans">
               <div className="flex justify-between items-center text-slate-600">
                 <span>Plan</span>
-                <span className="font-semibold text-slate-900">LedgerVouch Pro (30-Day Pass)</span>
+                <span className="font-semibold text-slate-900">LedgerVouch Pro</span>
               </div>
               <div className="flex justify-between items-center text-slate-600">
                 <span>Amount Paid</span>
@@ -105,33 +101,30 @@ export default function CheckoutSuccessPage() {
               </div>
             </div>
 
-            {/* Clean Dual-Path Actions: Open Installed Desktop App OR Download Installer */}
-            <div className="space-y-2.5">
-              <a href={protocolHref} onClick={handleManualClick} className="block">
-                <Button
-                  type="button"
-                  className="w-full h-11 text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white gap-2"
-                >
-                  <span>Open LedgerVouch on Windows</span>
-                  <ArrowRight className="h-3.5 w-3.5 text-slate-400" />
-                </Button>
-              </a>
+            {/* Native Protocol Fallback Link (No Bulky Buttons) */}
+            <p className="text-xs text-slate-500 font-sans leading-relaxed mb-6">
+              You should be redirected back to the product.{" "}
+              <a
+                href={protocolHref}
+                onClick={handleManualClick}
+                className="text-blue-600 hover:text-blue-700 underline font-medium cursor-pointer transition-colors"
+              >
+                Click here
+              </a>{" "}
+              if not working.
+            </p>
 
-              <a href={SITE_CONFIG.installer.downloadPath} download className="block">
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="w-full h-10 text-xs font-medium border-slate-200 hover:bg-slate-50 text-slate-700 gap-2"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>Not installed yet? Download for Windows (.exe)</span>
-                </Button>
+            {/* Secondary Action for Web-First Buyers */}
+            <div className="text-xs text-slate-500 pt-5 border-t border-slate-100">
+              <span>Don&apos;t have LedgerVouch installed? </span>
+              <a
+                href={SITE_CONFIG.installer.downloadPath}
+                download
+                className="font-medium text-slate-900 hover:underline"
+              >
+                Download for Windows
               </a>
             </div>
-
-            <p className="text-[11px] text-slate-400 font-sans leading-relaxed mt-4">
-              Your desktop app unlocks automatically once signed in on Windows.
-            </p>
 
           </div>
 

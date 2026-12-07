@@ -6,7 +6,7 @@ import { Check, Download, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { SITE_CONFIG } from "@/content/site-config";
-import { fetchPlanSku, formatInrFromPaise, getWebSession, markDesktopOrigin, startGoogleSignIn } from "@/lib/utils";
+import { fetchPlanSku, formatInrFromPaise, getWebSession, startGoogleSignIn } from "@/lib/utils";
 
 const PRO_SKU_ID = "plan_pro_1m";
 
@@ -14,12 +14,6 @@ export default function PricingPage() {
   const router = useRouter();
   const [proPrice, setProPrice] = React.useState("₹1,999");
   const [proPeriodDays, setProPeriodDays] = React.useState(30);
-
-  React.useEffect(() => {
-    if (router.isReady && router.query.source === "desktop") {
-      markDesktopOrigin();
-    }
-  }, [router.isReady, router.query.source]);
 
   React.useEffect(() => {
     let active = true;
