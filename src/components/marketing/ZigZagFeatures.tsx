@@ -123,31 +123,31 @@ const ZIGZAG_ITEMS: ZigZagItem[] = [
   {
     id: "focused-chat",
     badge: "CLIENT DELIVERABLES",
-    title: "Export verified working papers with live Excel formulas intact.",
-    subtitle: "Generate working papers with real formulas and executive memos.",
+    title: "Export formula-intact Excel workpapers, visual charts, and client-ready PDFs.",
+    subtitle: "Interactive financial bridges and A4 deliverables ready for partner sign-off.",
     description:
-      "Collapse the spreadsheet pane when discussing strategic accounting opinions or drafting audit memorandums. When finished, export final audit schedules as native .xlsx workbooks with working formulas intact (=SUM, =AVERAGE, =XLOOKUP) for clients or review committees.",
+      "Turn raw GST reconciliations, Section 43B(h) ageing schedules, and bank tie-outs into native .xlsx workbooks with live formulas (=SUM, =XLOOKUP) alongside interactive ECharts waterfalls and executive SA 230 memos—exportable in one click to 300-DPI A4 PDF or Portable Markdown.",
     proofPoints: [
       {
         icon: <FileSpreadsheet className="h-4 w-4 text-slate-800" />,
         label: "Working Formula Integrity",
-        detail: "Exported workbooks retain real Excel formulas rather than static pasted values.",
+        detail: "Exported .xlsx workbooks retain real Excel formulas across Summary, GST Recon, MSME, BRS, and Proposed AJE tabs.",
       },
       {
         icon: <FileCheck2 className="h-4 w-4 text-emerald-600" />,
-        label: "Executive Audit Memos",
-        detail: "Clean markdown tables and findings ready for inclusion in board packs and audit reports.",
+        label: "Interactive Charts & One-Click A4 PDF",
+        detail: "Interactive ECharts reconciliation bridges render cleanly in-app and export automatically as crisp 300-DPI A4 PDFs.",
       },
       {
         icon: <ShieldCheck className="h-4 w-4 text-emerald-600" />,
         label: "Local-First Privacy",
-        detail: "Raw Excel workbooks stay strictly on your local PC with zero cloud file storage.",
+        detail: "Raw client spreadsheets and PDFs stay strictly on your local PC with zero cloud file storage.",
       },
     ],
-    screenshot: "/screenshots/ledgervouch_sa230_memo.png",
-    alt: "Dual-pane view showing AI agent and rendered CARO 2020 audit memorandum markdown working paper with clause table",
-    activeFile: "Audit_Deliverables / CARO_2020_Audit_Memorandum.md",
-    windowBadge: "Executive Audit Memos (.md)",
+    screenshot: "/screenshots/ledgervouch_echarts_analytics.png",
+    alt: "Dual-pane view showing GST Reconciliation Bridge ECharts waterfall in chat and executive statutory audit memo on the right",
+    activeFile: "Audit_Deliverables / FY26_Statutory_Audit_Memo.md",
+    windowBadge: "Visual Audit Memos & PDF Export",
     reverseLayout: true,
   },
 ];

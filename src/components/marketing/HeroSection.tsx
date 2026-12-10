@@ -1,6 +1,6 @@
 import * as React from "react";
 import Link from "next/link";
-import { Download, ChevronRight, CheckCircle2, FileSpreadsheet, Layers, Brain, FileCheck } from "lucide-react";
+import { Download, ChevronRight, BarChart3, FileSpreadsheet, Layers, Brain, FileCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WindowMockup } from "@/components/layout/WindowMockup";
 import { SITE_CONFIG } from "@/content/site-config";
@@ -16,6 +16,14 @@ export function HeroSection() {
       file: "Audit_Deliverables / FY26_Statutory_Audit_Workpaper.xlsx",
       src: "/screenshots/ledgervouch_hero_dual_pane.png",
       alt: "LedgerVouch Dual-Pane Split: AI Chat beside Excel sheet verifying statutory audit table",
+    },
+    {
+      id: "echarts-gst",
+      label: "Visual GST Bridge",
+      icon: <BarChart3 className="h-3.5 w-3.5" />,
+      file: "Audit_Deliverables / FY26_Statutory_Audit_Memo.md",
+      src: "/screenshots/ledgervouch_echarts_analytics.png",
+      alt: "Dual-pane view showing interactive ECharts GST Reconciliation Bridge waterfall in both chat and the Right Sidebar audit memo",
     },
     {
       id: "ledger-testing",
@@ -35,7 +43,7 @@ export function HeroSection() {
     },
     {
       id: "deliverable",
-      label: "SA 230 Audit Memo (.md)",
+      label: "SA 230 Audit Memo",
       icon: <FileCheck className="h-3.5 w-3.5" />,
       file: "Audit_Deliverables / CARO_2020_Audit_Memorandum.md",
       src: "/screenshots/ledgervouch_sa230_memo.png",
